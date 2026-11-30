@@ -1,0 +1,4 @@
+# LF everywhere, so a build on Windows gives the same bytes as the release build on Linux.
+* text=auto eol=lf
+*.png binary
+*.wasm binary

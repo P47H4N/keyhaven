@@ -1,0 +1,14 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# build output
+/dist/
+securevault.zip
+
+# npm (hash-wasm is vendored into lib/vendor)
+/node_modules/
+
+# Private notes and local tooling — kept on disk, not published
+/PLAN-*.md
+/research/
+/.claude/

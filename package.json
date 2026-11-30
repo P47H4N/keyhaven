@@ -1,0 +1,42 @@
+{
+  "name": "securevault",
+  "version": "0.9.0",
+  "private": true,
+  "description": "SecureVault - Chrome extension: local, encrypted password vault locked by a master password.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/mahfuz4223/securevault#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mahfuz4223/securevault.git"
+  },
+  "bugs": "https://github.com/mahfuz4223/securevault/issues",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"lib/vendor/**\" --test-coverage-exclude=\"background/**\" --test-coverage-lines=95 --test-coverage-branches=80 --test-coverage-functions=90 \"tests/*.test.js\"",
+    "check": "node tools/check.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "verify": "npm run check && npm run lint && npm run typecheck && npm run coverage",
+    "icons": "node tools/make-icons.mjs",
+    "build": "node tools/build.mjs",
+    "build:firefox": "node tools/build.mjs firefox",
+    "package": "node tools/build.mjs chrome",
+    "e2e": "node tools/build.mjs chrome && node --test --test-concurrency=1 --test-timeout=120000 \"tests/e2e/*.e2e.test.js\"",
+    "store-images": "node tools/store-images.mjs"
+  },
+  "dependencies": {
+    "hash-wasm": "4.13.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.9",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "puppeteer": "25.19.0",
+    "typescript": "7.0.2"
+  }
+}

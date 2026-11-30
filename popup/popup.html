@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <title>SecureVault</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"><span data-icon="shield"></span></span>
+      <span class="brand-text">
+        <span class="brand-name">SecureVault</span>
+        <span class="brand-status" id="brandStatus"></span>
+      </span>
+    </div>
+    <div class="row head-actions" id="headerActions"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="view boot" aria-hidden="true">
+      <div class="skel skel-search"></div>
+      <div class="skel skel-row"></div>
+      <div class="skel skel-row"></div>
+      <div class="skel skel-row"></div>
+    </div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="মেনু" hidden>
+    <button type="button" data-go="list" title="Alt+1"><span data-icon="list"></span><span>ভল্ট</span></button>
+    <button type="button" data-go="otp" title="Alt+2"><span data-icon="code"></span><span>2FA কোড</span></button>
+    <button type="button" data-go="gen" title="Alt+3"><span data-icon="bolt"></span><span>জেনারেটর</span></button>
+    <button type="button" data-go="more" title="Alt+4"><span data-icon="settings"></span><span>আরও</span></button>
+  </nav>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

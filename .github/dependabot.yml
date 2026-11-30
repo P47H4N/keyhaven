@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # hash-wasm is vendored into lib/vendor: after an update, copy the new
+    # dist/argon2.umd.min.js there (npm run check fails until you do).
+    open-pull-requests-limit: 5
+    # @eslint/js must match eslint's major version, so they are updated in one PR.
+    groups:
+      eslint:
+        patterns:
+          - eslint
+          - '@eslint/*'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

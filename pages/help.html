@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureVault: সাহায্য</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="../icons/icon32.png" alt="">SecureVault</div>
+    <select id="langPick" aria-label="ভাষা / Language" class="lang-pick">
+      <option value="bn">বাংলা</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <main class="doc" id="main">
+    <h1>সাহায্য</h1>
+
+    <section class="card faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">প্রশ্ন ও উত্তর</h2>
+      <details>
+        <summary>Master password ভুলে গেছি। কী করব?</summary>
+        <p>লক পেজে "Recovery key দিয়ে খুলুন" চাপুন আর সেটআপের সময় লিখে রাখা ২৪টা শব্দ দিন। সেটাও না থাকলে, যাঁদের জরুরি কোড দিয়েছিলেন তাঁরা মিলে "জরুরি কোড দিয়ে খুলুন" ব্যবহার করতে পারেন। আমরা কেউ আপনার vault খুলতে পারি না, কারণ চাবি শুধু আপনার কাছে।</p>
+      </details>
+      <details>
+        <summary>আমার পাসওয়ার্ড কি কোথাও পাঠানো হয়?</summary>
+        <p>না। সব কিছু আপনার কম্পিউটারে encrypted থাকে। Breach চেকে শুধু পাসওয়ার্ডের hash-এর প্রথম ৫ অক্ষর যায়, আর Google Drive sync চালু করলে শুধু encrypted ফাইলটা যায়। বিস্তারিত privacy policy-তে।</p>
+      </details>
+      <details>
+        <summary>ওয়েবসাইটে লগইন বসাচ্ছে না কেন?</summary>
+        <p>SecureVault শুধু হুবহু একই HTTPS ঠিকানায় বসায়, আর শুধু আপনি ক্লিক করলে। লগইনের ঠিকানা মিলিয়ে দেখুন, বা এডিটরে "সব subdomain-এও বসান" চালু করুন। লুকানো বা অন্য কিছুর নিচে ঢাকা ঘরে নিরাপত্তার জন্য ইচ্ছা করে বসায় না। Vault লক থাকলে আগে unlock করুন।</p>
+      </details>
+      <details>
+        <summary>নতুন কম্পিউটারে কীভাবে নেব?</summary>
+        <p>পুরোনো কম্পিউটারে "ব্যাকআপ ও রিস্টোর" থেকে encrypted ব্যাকআপ নিন, বা Sync চালু করুন। নতুন কম্পিউটারে SecureVault ইনস্টল করে সেটআপে "Sync ফাইল থেকে শুরু করুন" বা রিস্টোর বেছে নিন।</p>
+      </details>
+      <details>
+        <summary>Chrome-এর নিজের পাসওয়ার্ড সেভ বন্ধ কেন?</summary>
+        <p>একই পাসওয়ার্ড দুই জায়গায় থাকলে ঝুঁকি বাড়ে, আর Chrome-এরটা master password দিয়ে লক থাকে না। সেটআপের সময় অনুমতি দিলে SecureVault সেটা বন্ধ করে।</p>
+      </details>
+      <details>
+        <summary>বাগ পেলে কী করব?</summary>
+        <p>নিচের "বাগ রিপোর্ট" চাপুন। নিচের error log কপি করে দিলে সমস্যা খুঁজতে সুবিধা হয়। পাসওয়ার্ড, ইউজারনেম বা recovery শব্দ কখনো পাঠাবেন না। নিরাপত্তার সমস্যা হলে প্রকাশ্যে না লিখে "নিরাপত্তা সমস্যা জানান" ব্যবহার করুন।</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="linksTitle">
+      <h2 id="linksTitle">লিংক</h2>
+      <div class="links">
+        <a href="https://github.com/mahfuz4223/securevault/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+        <a href="https://github.com/mahfuz4223/securevault/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">কী কী বদলেছে</a>
+        <a href="https://github.com/mahfuz4223/securevault/issues/new/choose" target="_blank" rel="noopener noreferrer">বাগ রিপোর্ট</a>
+        <a href="https://github.com/mahfuz4223/securevault/security/advisories/new" target="_blank" rel="noopener noreferrer">নিরাপত্তা সমস্যা জানান</a>
+        <a href="https://github.com/mahfuz4223/securevault" target="_blank" rel="noopener noreferrer">সোর্স কোড</a>
+        <a href="whatsnew.html">নতুন কী আছে</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">এই কপি</h2>
+      <dl class="meta">
+        <dt>সংস্করণ</dt><dd id="version"></dd>
+        <dt>ব্রাউজার</dt><dd id="browser"></dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="logTitle">
+      <div class="row">
+        <h2 id="logTitle" class="grow">Error log</h2>
+        <button type="button" id="copyLog">কপি করুন</button>
+        <button type="button" id="clearLog">মুছুন</button>
+      </div>
+      <p class="muted small">অপ্রত্যাশিত সমস্যার শেষ ১০০টা, শুধু এই কম্পিউটারে। কোনো পাসওয়ার্ড, ইউজারনেম বা ওয়েবসাইটের ঠিকানা থাকে না, আর কোথাও পাঠানো হয় না।</p>
+      <pre class="log" id="log" tabindex="0" aria-label="Error log"></pre>
+      <p id="logStatus" class="muted small" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script type="module" src="help.js"></script>
+</body>
+</html>

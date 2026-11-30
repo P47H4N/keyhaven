@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureVault</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="../icons/icon32.png" alt="">SecureVault</div>
+    <div class="row">
+      <select id="langPick" aria-label="ভাষা / Language" class="lang-pick">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+      </select>
+      <button id="lockBtn" hidden><span data-icon="lock"></span>এখনই লক করুন</button>
+    </div>
+  </header>
+
+  <div id="flash" class="flash page-flash" hidden role="status"></div>
+
+  <!-- ================= Setup wizard ================= -->
+  <main id="viewSetup" class="narrow" hidden>
+    <ol class="steps" aria-label="সেটআপের ধাপ">
+      <li data-step="1">Master password</li>
+      <li data-step="2">Recovery key</li>
+      <li data-step="3">পাসওয়ার্ড আনুন</li>
+    </ol>
+
+    <form id="setupStep1" class="card stack" autocomplete="off">
+      <h1>আপনার vault তৈরি করুন</h1>
+      <p class="muted">এই master password দিয়েই vault খুলবেন। এটা কোথাও সেভ হয় না — আমরাও জানি না। তাই এমন কিছু বাছুন যা আপনি মনে রাখতে পারবেন, কিন্তু অন্য কেউ আন্দাজ করতে পারবে না।</p>
+      <p class="muted small">টিপস: চার-পাঁচটা এলোমেলো শব্দ জুড়ে দিন, যেমন <span class="mono">নদী-চাঁদ-সাইকেল-আম৭</span> ধরনের।</p>
+      <label for="newPw">Master password (কমপক্ষে ১২ অক্ষর)</label>
+      <div class="pw-wrap">
+        <input id="newPw" type="password" autocomplete="new-password" required minlength="12">
+        <button type="button" class="icon-btn reveal" data-reveal="newPw" title="দেখুন" aria-label="দেখুন"></button>
+      </div>
+      <div class="meter" id="newPwMeter" data-score=""><span></span></div>
+      <p class="small muted" id="newPwLabel"></p>
+      <label for="newPw2">আবার লিখুন</label>
+      <input id="newPw2" type="password" autocomplete="new-password" required>
+      <button type="submit" class="primary" id="setupCreate">Vault তৈরি করুন</button>
+      <div class="or-line"><span>অথবা</span></div>
+      <p class="small muted">অন্য কম্পিউটারে SecureVault-এ sync চালু করা থাকলে, সেই sync ফাইল (Google Drive / OneDrive ফোল্ডারে) বেছে নিন — একই vault, একই master password।</p>
+      <button type="button" id="setupFromSync"><span data-icon="sync"></span>Sync ফাইল থেকে শুরু করুন</button>
+    </form>
+
+    <section id="setupStep2" class="card stack" hidden>
+      <h1>আপনার recovery key লিখে রাখুন</h1>
+      <p><strong>এটা শুধু এখন একবারই দেখানো হবে।</strong> Master password ভুলে গেলে এই ২৪টা শব্দই vault খোলার একমাত্র উপায়। কাগজে লিখে নিরাপদ জায়গায় রাখুন — ফোনে ছবি তুলে বা কম্পিউটারে সেভ করে নয়।</p>
+      <ol id="recoveryWords" class="words mono"></ol>
+      <div><button type="button" id="printKitWords"><span data-icon="note"></span>জরুরি কিট প্রিন্ট করুন</button></div>
+      <p class="small muted">জরুরি কিট: শব্দগুলো, vault ফেরত আনার ধাপ আর master password লেখার জায়গাসহ এক পাতার কাগজ। প্রিন্ট করে আলমারি বা লকারে রাখুন। PDF হিসেবে কম্পিউটারে সেভ করবেন না।</p>
+      <label class="check"><input type="checkbox" id="wroteDown"> আমি ২৪টা শব্দই কাগজে লিখে রেখেছি</label>
+      <button id="setupStep2Next" class="primary" disabled>পরের ধাপ</button>
+    </section>
+
+    <section id="setupStep3" class="card stack" hidden>
+      <h1>Vault তৈরি হয়েছে</h1>
+      <p id="setupChromeStatus"></p>
+      <p>এখন Chrome বা অন্য password manager-এ আগে থেকে সেভ করা পাসওয়ার্ডগুলো SecureVault-এ নিয়ে আসুন।</p>
+      <div class="row wrap">
+        <button id="setupGoImport" class="primary">Import করুন</button>
+        <button id="setupSkip">পরে করব</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Locked ================= -->
+  <main id="viewLocked" class="narrow" hidden>
+    <form id="unlockForm" class="card stack lock-card" autocomplete="off">
+      <div class="lock-badge"><span data-icon="lock" data-size="30"></span></div>
+      <h1>Vault লক করা আছে</h1>
+      <div id="quickBox" class="stack" hidden>
+        <button type="button" id="helloBtn" class="primary" hidden><span data-icon="fingerprint"></span>Windows Hello দিয়ে খুলুন</button>
+        <div id="pinBox" class="stack" hidden>
+          <label for="pinInput">PIN</label>
+          <div class="input-row">
+            <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" class="grow">
+            <button type="button" id="pinBtn" class="primary">খুলুন</button>
+          </div>
+        </div>
+        <div class="or-line"><span>অথবা master password</span></div>
+      </div>
+      <label for="unlockPw">Master password</label>
+      <div class="pw-wrap">
+        <input id="unlockPw" type="password" autocomplete="off">
+        <button type="button" class="icon-btn reveal" data-reveal="unlockPw" title="দেখুন" aria-label="দেখুন"></button>
+      </div>
+      <button type="submit" class="primary" id="unlockBtn">Unlock করুন</button>
+      <a href="#recover" id="toRecover" class="small">Master password ভুলে গেছেন? Recovery key দিয়ে খুলুন</a>
+      <a href="#emergency" id="toEmergency" class="small">জরুরি কোড দিয়ে খুলুন</a>
+      <a href="../pages/help.html" class="small">সাহায্য</a>
+    </form>
+
+    <form id="emergencyForm" class="card stack" autocomplete="off" hidden>
+      <h1>জরুরি কোড দিয়ে খুলুন</h1>
+      <p id="emOff" class="flash warn" hidden>এই ভল্টে জরুরি অ্যাক্সেস চালু করা নেই।</p>
+      <div id="emOn" class="stack" hidden>
+        <p class="muted" id="emNeed"></p>
+        <div id="emCodeInputs" class="stack"></div>
+        <div class="row wrap" style="align-items:center">
+          <button type="button" id="emAddCode"><span data-icon="plus"></span>আরেকটা কোড</button>
+          <span id="emProgress" class="small muted"></span>
+        </div>
+        <label for="emPw">নতুন master password</label>
+        <input id="emPw" type="password" autocomplete="new-password">
+        <label for="emPw2">আবার লিখুন</label>
+        <input id="emPw2" type="password" autocomplete="new-password">
+      </div>
+      <div class="row">
+        <button type="submit" class="primary" id="emUnlockBtn">Vault খুলুন</button>
+        <button type="button" id="emBack">ফিরে যান</button>
+      </div>
+    </form>
+
+    <form id="recoverForm" class="card stack" autocomplete="off" hidden>
+      <h1>Recovery key দিয়ে খুলুন</h1>
+      <p class="muted">সেটআপের সময় লিখে রাখা ২৪টা শব্দ ক্রম অনুযায়ী লিখুন (স্পেস দিয়ে আলাদা করে)। তারপর একটা নতুন master password দিন।</p>
+      <label for="recWords">২৪টা শব্দ</label>
+      <textarea id="recWords" class="mono" spellcheck="false" autocapitalize="off"></textarea>
+      <label for="recPw">নতুন master password</label>
+      <input id="recPw" type="password" autocomplete="new-password">
+      <label for="recPw2">আবার লিখুন</label>
+      <input id="recPw2" type="password" autocomplete="new-password">
+      <div class="row">
+        <button type="submit" class="primary" id="recoverBtn">Vault খুলুন</button>
+        <button type="button" id="backToUnlock">ফিরে যান</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- ================= Unlocked app ================= -->
+  <div id="viewApp" class="app" hidden>
+    <nav class="side" aria-label="মেনু">
+      <button data-nav="entries"><span data-icon="list"></span>সব আইটেম <span class="nav-count" id="navCount"></span></button>
+      <button data-nav="otp"><span data-icon="code"></span>2FA কোড <span class="nav-count" id="otpCount"></span></button>
+      <button data-nav="health"><span data-icon="shield"></span>নিরাপত্তা পরীক্ষা</button>
+      <button data-nav="import"><span data-icon="upload"></span>Import</button>
+      <button data-nav="backup"><span data-icon="download"></span>ব্যাকআপ ও রিস্টোর</button>
+      <button data-nav="sync"><span data-icon="sync"></span>Sync</button>
+      <button data-nav="family"><span data-icon="user"></span>পরিবার ও শেয়ার</button>
+      <button data-nav="trash"><span data-icon="trash"></span>ট্র্যাশ <span class="nav-count" id="trashCount"></span></button>
+      <button data-nav="settings"><span data-icon="settings"></span>সেটিংস</button>
+      <a class="nav-link" href="../pages/help.html"><span data-icon="alert"></span>সাহায্য</a>
+    </nav>
+
+    <main class="content">
+      <div id="chromeBanner" class="banner" hidden></div>
+
+      <!-- Entries -->
+      <section data-page="entries">
+        <div class="page-head">
+          <h1>সব আইটেম</h1>
+          <button id="addEntry" class="primary"><span data-icon="plus"></span>নতুন আইটেম</button>
+        </div>
+        <div class="search-box">
+          <span data-icon="search" data-size="16"></span>
+          <input id="search" type="search" placeholder="খুঁজুন: সাইট, নাম, ইউজারনেম বা ট্যাগ  ( / চাপুন )" aria-label="খুঁজুন">
+        </div>
+        <div id="filterChips" class="chips" role="group" aria-label="ফিল্টার"></div>
+        <div id="entryList" class="list"></div>
+        <div id="entryEmpty" class="empty-state" hidden></div>
+      </section>
+
+      <!-- Authenticator -->
+      <section data-page="otp" hidden>
+        <div class="page-head">
+          <h1>2FA কোড (Authenticator)</h1>
+        </div>
+        <p class="muted small">ফোনের authenticator অ্যাপের মতো: ওয়েবসাইটের 2FA QR কোড স্ক্যান করুন, কোড কপি করুন বা সাইটে বসান। সব কিছু আপনার vault-এ encrypted থাকে।</p>
+        <div id="otpRoot"></div>
+      </section>
+
+      <!-- Health -->
+      <section data-page="health" hidden>
+        <div class="page-head"><h1>নিরাপত্তা পরীক্ষা</h1></div>
+        <div id="healthBody"></div>
+      </section>
+
+      <!-- Import -->
+      <section data-page="import" hidden class="stack">
+        <div class="page-head"><h1>পাসওয়ার্ড import করুন</h1></div>
+        <div class="card stack">
+          <h3><span class="step-no">১</span> যেখান থেকে আনবেন, সেখান থেকে CSV export করুন</h3>
+          <ul class="howto">
+            <li><strong>Chrome / Edge:</strong> নিচের বাটনে Password Manager-এর Settings খুলে <strong>Export passwords</strong> → <strong>Download file</strong>।</li>
+            <li><strong>Firefox:</strong> <span class="mono">about:logins</span> → ⋯ মেনু → <strong>Export passwords</strong>।</li>
+            <li><strong>Bitwarden:</strong> Tools → Export vault → ফরম্যাট <strong>.csv</strong>।</li>
+            <li><strong>LastPass:</strong> Advanced Options → <strong>Export</strong>।</li>
+            <li><strong>1Password:</strong> File → Export → ফরম্যাট <strong>CSV</strong>।</li>
+          </ul>
+          <div><button id="openChromePm"><span data-icon="external"></span>Chrome Password Manager খুলুন</button></div>
+        </div>
+        <div class="card stack">
+          <h3><span class="step-no">২</span> ফাইলটা এখানে দিন</h3>
+          <label class="dropzone" id="csvDrop">
+            <span data-icon="upload" data-size="26"></span>
+            <span><strong>CSV ফাইল বাছুন</strong> বা এখানে টেনে আনুন</span>
+            <input id="csvFile" type="file" accept=".csv,text/csv">
+          </label>
+          <div id="importResult" hidden></div>
+        </div>
+        <div class="card stack" id="cleanupCard" hidden>
+          <h3><span class="step-no">৩</span> পুরোনো কপিগুলো মুছে ফেলুন</h3>
+          <p>এখনো দুই জায়গায় আপনার পাসওয়ার্ড খোলা অবস্থায় আছে। এগুলো না মুছলে চুরির ঝুঁকি থেকেই যায়।</p>
+          <ol class="howto">
+            <li><strong>CSV ফাইলটা মুছুন:</strong> Downloads ফোল্ডার থেকে CSV ফাইলটা delete করুন, তারপর Recycle Bin-ও খালি করুন। (এখানে সব পাসওয়ার্ড plain text-এ লেখা।)</li>
+            <li><strong>আগের জায়গা থেকে মুছুন:</strong> Chrome থেকে আনলে নিচের বাটন চাপুন। Chrome সিঙ্ক চালু থাকলে Google অ্যাকাউন্ট থেকেও মুছে যাবে।</li>
+          </ol>
+          <div class="row wrap">
+            <button id="wipeChrome" class="danger solid"><span data-icon="trash"></span>Chrome-এর সব সেভ করা পাসওয়ার্ড মুছুন</button>
+            <button id="openChromePm2">নিজে হাতে মুছব</button>
+          </div>
+          <p class="small muted">মোছার আগে নিশ্চিত হয়ে নিন যে ওপরের import ঠিকমতো হয়েছে — Chrome থেকে মুছে ফেলা পাসওয়ার্ড ফেরত আনা যায় না।</p>
+        </div>
+      </section>
+
+      <!-- Backup -->
+      <section data-page="backup" hidden class="stack">
+        <div class="page-head"><h1>ব্যাকআপ ও রিস্টোর</h1></div>
+        <div class="card stack">
+          <h3>Encrypted ব্যাকআপ ডাউনলোড</h3>
+          <p class="muted">কম্পিউটার নষ্ট হলে বা Chrome মুছে গেলে এই ফাইল দিয়ে সব ফেরত আনতে পারবেন। ফাইলটা আপনার এখনকার master password দিয়েই লক করা থাকে — খোলা অবস্থায় কোনো পাসওয়ার্ড থাকে না। পেনড্রাইভ বা অন্য ড্রাইভে রাখুন।</p>
+          <div><button id="exportBackup" class="primary"><span data-icon="download"></span>ব্যাকআপ ফাইল (.svault) ডাউনলোড</button></div>
+          <p class="small muted" id="lastBackup"></p>
+        </div>
+        <div class="card stack">
+          <h3>আপনা-আপনি ব্যাকআপ</h3>
+          <p class="muted">নির্দিষ্ট দিন পরপর SecureVault নিজেই একটা encrypted ব্যাকআপ রাখে, vault লক থাকলেও। <span class="mono">Downloads/SecureVault</span> ফোল্ডারে শেষ ৫টা ফাইল থাকে; connect করা Google Drive বা লোকাল ফোল্ডারে শেষ ৩০ দিন + ১২ মাসের ব্যাকআপ থাকে।</p>
+          <div class="row wrap" style="align-items:center">
+            <label for="autoBackupTo" style="margin:0">কোথায়</label>
+            <select id="autoBackupTo">
+              <option value="downloads">Downloads ফোল্ডার</option>
+              <option value="gdrive">Google Drive</option>
+              <option value="folder">লোকাল ফোল্ডার</option>
+            </select>
+            <label for="autoBackupDays" style="margin:0">কত দিন পরপর</label>
+            <select id="autoBackupDays">
+              <option value="0">বন্ধ</option>
+              <option value="1">প্রতিদিন</option>
+              <option value="7">৭ দিন</option>
+              <option value="14">১৪ দিন</option>
+              <option value="30">৩০ দিন</option>
+            </select>
+            <button type="button" id="autoBackupNow" hidden><span data-icon="download"></span>এখনই একটা নিন</button>
+          </div>
+          <p class="small muted" id="autoBackupStatus"></p>
+        </div>
+        <div class="card stack" id="cloudRestoreCard">
+          <h3>Cloud থেকে রিস্টোর</h3>
+          <p class="muted">Connect করা প্রতিটা জায়গায় প্রতিদিনের আলাদা ব্যাকআপ থাকে, sync ফাইল থেকে আলাদা। ভুল merge বা ransomware-এর পর আগের কোনো দিনে ফিরে যেতে এখান থেকে একটা বেছে নিন।</p>
+          <div id="cloudRestoreSources" class="row wrap"></div>
+          <div id="cloudRestoreList" class="stack"></div>
+        </div>
+        <div class="card stack">
+          <h3>জরুরি কিট</h3>
+          <p class="muted">এক পাতার কাগজ: vault কীভাবে ফেরত আনবেন, ব্যাকআপ ফাইল কোথায় রেখেছেন, আর recovery key-এর ২৪টা শব্দ নিজে হাতে লেখার ঘর। Recovery key আর দেখানো যায় না, তাই সেটআপের সময় লেখা কাগজ থেকে তুলে নিন।</p>
+          <div><button type="button" id="printKitBlank"><span data-icon="note"></span>খালি জরুরি কিট প্রিন্ট করুন</button></div>
+        </div>
+        <form id="restoreForm" class="card stack" autocomplete="off">
+          <h3>ব্যাকআপ থেকে রিস্টোর</h3>
+          <p class="muted">ব্যাকআপের আইটেমগুলো এই ভল্টে যোগ হবে; যেগুলো আগে থেকেই আছে সেগুলো বাদ যাবে। কিছু মুছবে না।</p>
+          <label for="backupFile">ব্যাকআপ ফাইল</label>
+          <input id="backupFile" type="file" accept=".svault,application/json">
+          <label for="backupPw">ব্যাকআপ বানানোর সময়ের master password</label>
+          <input id="backupPw" type="password" autocomplete="off">
+          <div><button type="submit" id="restoreBtn"><span data-icon="upload"></span>রিস্টোর করুন</button></div>
+          <div id="restoreResult" hidden></div>
+        </form>
+      </section>
+
+      <!-- Together: emergency access, family vaults, shared items -->
+      <section data-page="family" hidden class="stack">
+        <div class="page-head"><h1>পরিবার ও শেয়ার</h1></div>
+
+        <div class="card stack">
+          <h3>জরুরি অ্যাক্সেস</h3>
+          <p class="muted">বিশ্বাসী কয়েকজনকে (যেমন বাবা-মা, স্বামী/স্ত্রী, ভাই-বোন) একটা করে কোড দিন। আপনি অসুস্থ হলে বা master password ও recovery key দুটোই হারালে, তাঁদের নির্দিষ্ট কয়েকজন একসাথে হলে vault খুলতে পারবেন। একজন একা কিছুই খুলতে পারবেন না, আর আপনার কম্পিউটার বা ব্যাকআপ ফাইলও লাগবে।</p>
+          <div id="emStatus"></div>
+          <div class="row wrap" style="align-items:center">
+            <label for="emTotal" style="margin:0">মোট কোড</label>
+            <select id="emTotal" style="width:auto"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            <label for="emThreshold" style="margin:0">খুলতে লাগবে</label>
+            <select id="emThreshold" style="width:auto"><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+          </div>
+          <div class="row wrap">
+            <button type="button" id="emCreate" class="primary"><span data-icon="key"></span><span>জরুরি কোড বানান</span></button>
+            <button type="button" id="emRemove" class="danger" hidden>বন্ধ করুন</button>
+          </div>
+          <div id="emCodes" class="stack"></div>
+        </div>
+
+        <div class="card stack">
+          <h3>আপনার পরিচয়</h3>
+          <p class="muted">পরিবার-ভল্টে যোগ হতে নিচের আমন্ত্রণ কোডটা যিনি ভল্ট বানিয়েছেন তাঁকে পাঠান। তিনি ফোনে বা সামনাসামনি আপনার ৬টা শব্দ মিলিয়ে নেবেন।</p>
+          <form id="meForm" class="row wrap" autocomplete="off" style="align-items:end">
+            <div class="grow"><label for="meName">আপনার নাম (পরিবারের সবাই দেখবে)</label><input id="meName" type="text" maxlength="60"></div>
+            <button type="submit">সেভ করুন</button>
+          </form>
+          <div id="meInvite" class="stack" hidden>
+            <label for="meCode">আপনার আমন্ত্রণ কোড</label>
+            <div class="input-row"><input id="meCode" class="mono grow" readonly><button type="button" id="meCopy"><span data-icon="copy"></span>কপি</button></div>
+            <div><span class="small muted">আপনার ৬টা শব্দ: </span><span id="meWords"></span></div>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <h3>পরিবার-ভল্ট</h3>
+          <p class="muted">কয়েকজন মিলে কিছু পাসওয়ার্ড শেয়ার করুন (Wi-Fi, Netflix, বিদ্যুৎ বিল, ব্যাংক)। আইটেমগুলো একটা encrypted ফাইলে থাকে, যেটা আপনারা একটা শেয়ার করা Google Drive / OneDrive ফোল্ডারে রাখবেন। কোনো সার্ভার নেই। কোনো আইটেম পরিবারে দিতে, আইটেম এডিট করে “কোথায় রাখবেন” থেকে পরিবার বাছুন।</p>
+          <p id="famNeedName" class="flash warn" hidden>আগে ওপরে আপনার নাম সেভ করুন।</p>
+          <p id="famUnsupported" class="flash warn" hidden>এই ব্রাউজারে ফোল্ডারের ফাইল খোলা যায় না, তাই পরিবার-ভল্ট চলবে না (Chrome বা Edge ব্যবহার করুন)।</p>
+          <div class="row wrap">
+            <button type="button" id="famCreate" class="primary"><span data-icon="plus"></span>নতুন পরিবার-ভল্ট</button>
+            <button type="button" id="famJoin"><span data-icon="upload"></span>ফাইল থেকে যোগ দিন</button>
+          </div>
+          <div id="famList" class="stack"></div>
+        </div>
+
+        <form id="shareOpenForm" class="card stack" autocomplete="off">
+          <h3>কেউ একটা আইটেম পাঠিয়েছে?</h3>
+          <p class="muted">পাঠানো লেখাটা (svshare1:…) পেস্ট করুন বা .svshare ফাইলটা বাছুন, তারপর আলাদাভাবে পাওয়া ৬টা শব্দ লিখুন।</p>
+          <textarea id="shareText" class="mono" rows="3" spellcheck="false" placeholder="svshare1:…" aria-label="শেয়ার করা লেখা"></textarea>
+          <input id="shareFile" type="file" accept=".svshare,application/json" aria-label="শেয়ার করা ফাইল">
+          <label for="sharePass">৬টা শব্দ</label>
+          <input id="sharePass" type="text" class="mono" spellcheck="false" autocapitalize="off">
+          <div><button type="submit" class="primary"><span data-icon="eye"></span>খুলে দেখুন</button></div>
+          <div id="shareOpenResult" hidden></div>
+        </form>
+      </section>
+
+      <!-- Trash -->
+      <section data-page="trash" hidden class="stack">
+        <div class="page-head">
+          <h1>ট্র্যাশ</h1>
+          <button id="trashEmptyAll" class="danger" hidden><span data-icon="trash"></span>ট্র্যাশ খালি করুন</button>
+        </div>
+        <p class="muted">মুছে ফেলা আইটেম এখানে ৩০ দিন থাকে, তারপর নিজে থেকেই চিরতরে মুছে যায়। ট্র্যাশ শুধু এই কম্পিউটারে থাকে, আর এনক্রিপ্ট করা অবস্থায়।</p>
+        <div id="trashList" class="list"></div>
+      </section>
+
+      <!-- Sync -->
+      <section data-page="sync" hidden class="stack">
+        <div class="page-head"><h1>কয়েকটা কম্পিউটারে sync</h1></div>
+        <p class="muted">এক বা একাধিক জায়গা connect করুন — সবগুলো একসাথে চালু রাখা যায়। শুধু encrypted ফাইল যায়, master password ছাড়া কেউ খুলতে পারে না। প্রতিটা জায়গায় sync ফাইলের পাশাপাশি প্রতিদিনের আলাদা ব্যাকআপ থাকে (শেষ ৩০ দিন + ১২ মাস)।</p>
+        <div class="providers">
+          <div class="card stack provider" id="cloudCard"></div>
+          <div class="card stack provider" id="syncCard"></div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section data-page="settings" hidden class="stack">
+        <div class="page-head"><h1>সেটিংস</h1></div>
+
+        <div class="card settings-list">
+          <div class="setting">
+            <div class="grow"><strong>ভাষা / Language</strong>
+              <p class="muted small">সব পেজ, popup আর ওয়েবসাইটের ভেতরের SecureVault বক্সের ভাষা।</p></div>
+            <select id="langSetting" aria-label="ভাষা / Language">
+              <option value="bn">বাংলা</option><option value="en">English</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>লিস্টে পুরো ইউজারনেম দেখান</strong>
+              <p class="muted small">বন্ধ থাকলে ইমেইল ও ফোন নম্বর আধা-লুকানো থাকে (যেমন <span class="mono">ra•••@gmail.com</span>), যাতে পাশের কেউ স্ক্রিনে দেখতে না পায়। ওয়েবসাইটের লগইন লিস্টেও একই নিয়ম।</p></div>
+            <input type="checkbox" class="switch" id="showUsernames">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>Auto-lock</strong>
+              <p class="muted small">এতক্ষণ কিছু না করলে vault নিজে লক হয়ে যাবে। ব্রাউজার বন্ধ করলে বা কম্পিউটার লক করলেও (Win+L) সঙ্গে সঙ্গে লক হয়।</p></div>
+            <select id="autoLockMin" aria-label="Auto-lock সময়">
+              <option value="1">১ মিনিট</option><option value="2">২ মিনিট</option><option value="5">৫ মিনিট</option>
+              <option value="10">১০ মিনিট</option><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option><option value="60">৬০ মিনিট</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>কপি করা পাসওয়ার্ড মুছে ফেলা</strong>
+              <p class="muted small">পাসওয়ার্ড কপি করার এতক্ষণ পর clipboard নিজে থেকে খালি হবে, popup বন্ধ থাকলেও।</p></div>
+            <select id="clipboardSeconds" aria-label="Clipboard মোছার সময়">
+              <option value="30">৩০ সেকেন্ড</option><option value="60">১ মিনিট</option><option value="120">২ মিনিট</option><option value="300">৫ মিনিট</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>নকল সাইটের সতর্কতা</strong>
+              <p class="muted small">লগইন পেজের ঠিকানা আপনার সেভ করা কোনো সাইটের মতো দেখতে হলে (যেমন <span class="mono">paypa1.com</span>, <span class="mono">paypal.com.login-check.net</span>) সতর্ক করবে।</p></div>
+            <input type="checkbox" class="switch" id="phishWarnings">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>সাইন-আপ পেজে শক্ত পাসওয়ার্ড সাজেস্ট করা</strong>
+              <p class="muted small">নতুন অ্যাকাউন্ট খোলার ফর্মে পাসওয়ার্ড ঘরে ক্লিক করলে একটা এলোমেলো পাসওয়ার্ড বসানোর প্রস্তাব দেবে।</p></div>
+            <input type="checkbox" class="switch" id="signupSuggest">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>Passkey সেভ ও ব্যবহার</strong>
+              <p class="muted small">কোনো সাইট passkey বানাতে বা চাইলে SecureVault-এর নিজের উইন্ডো খুলবে। সেখান থেকে "অন্য ডিভাইস" বাছলে ব্রাউজারের নিজের passkey চলবে। বন্ধ থাকলে সব সময় ব্রাউজারেরটা।</p></div>
+            <input type="checkbox" class="switch" id="passkeys">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>প্রতিদিন নিজে থেকে breach চেক</strong>
+              <p class="muted small">Unlock করলে দিনে একবার পাসওয়ার্ডগুলো ফাঁসের তালিকার সাথে মেলানো হয় (শুধু hash-এর প্রথম ৫ অক্ষর যায়)। বন্ধ থাকলে নিরাপত্তা পরীক্ষায় নিজে চাপতে হবে।</p></div>
+            <input type="checkbox" class="switch" id="autoBreachCheck">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>সাপ্তাহিক নিরাপত্তা মনে করানো</strong>
+              <p class="muted small">সপ্তাহে একবার ছোট একটা notification: "২টা ফাঁস হওয়া, ৫টা দুর্বল পাসওয়ার্ড আছে", সাথে সরাসরি ঠিক করার বাটন। শুধু সংখ্যাগুলো দেখায়, কোনো পাসওয়ার্ড নয়। চালু করলে ব্রাউজার notification-এর অনুমতি চাইবে।</p></div>
+            <input type="checkbox" class="switch" id="weeklyNudge">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>আপডেটের পর "নতুন কী আছে" দেখান</strong>
+              <p class="muted small">বড় আপডেটের পর একবার ছোট একটা পেজে নতুন সুবিধাগুলো দেখানো হয়।</p></div>
+            <input type="checkbox" class="switch" id="whatsNew">
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>পুরোনো পাসওয়ার্ড</strong>
+              <p class="muted small">এর চেয়ে বেশি দিন না বদলানো পাসওয়ার্ড নিরাপত্তা পরীক্ষায় দেখানো হবে।</p></div>
+            <select id="oldPasswordDays" aria-label="পুরোনো পাসওয়ার্ডের সময়">
+              <option value="90">৩ মাস</option><option value="180">৬ মাস</option><option value="365">১ বছর</option><option value="730">২ বছর</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>Chrome-এর নিজের পাসওয়ার্ড সেভিং</strong>
+              <p class="muted small" id="chromeStatusText"></p></div>
+            <button id="disableChrome" hidden>বন্ধ করুন</button>
+          </div>
+        </div>
+
+        <div class="card stack" id="quickCard">
+          <h3>দ্রুত unlock: PIN ও Windows Hello</h3>
+          <p class="muted small">Auto-lock-এর পর বারবার লম্বা master password না দিয়ে ছোট PIN বা Windows Hello (মুখ, আঙুল বা Windows PIN) দিয়ে খোলা যাবে। <strong>নিরাপত্তার শর্ত:</strong> ব্রাউজার বন্ধ হলে, বা নিচের সময় পেরোলে, বা ৫ বার ভুল হলে master password লাগবেই। লক থাকা অবস্থায় vault-এর চাবি ব্রাউজারের মেমোরিতে (RAM) থাকে, ডিস্কে নয়।</p>
+          <div class="setting">
+            <div class="grow"><strong>PIN</strong> <span id="pinState" class="badge"></span>
+              <p class="muted small">৪–১২ সংখ্যার PIN।</p></div>
+            <div class="row">
+              <input id="pinNew" type="password" inputmode="numeric" placeholder="নতুন PIN" aria-label="নতুন PIN" style="width:130px" autocomplete="off">
+              <button id="pinSave">সেট করুন</button>
+              <button id="pinRemove" class="danger" hidden>বন্ধ করুন</button>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>Windows Hello</strong> <span id="helloState" class="badge"></span>
+              <p class="muted small" id="helloNote">কম্পিউটারে Windows Hello চালু থাকতে হবে। কিছু Chrome সংস্করণে extension থেকে এটা কাজ না-ও করতে পারে।</p></div>
+            <div class="row">
+              <button id="helloSetup"><span data-icon="fingerprint"></span>চালু করুন</button>
+              <button id="helloRemove" class="danger" hidden>বন্ধ করুন</button>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="grow"><strong>দ্রুত unlock কতক্ষণ চলবে</strong>
+              <p class="muted small">শেষবার master password দেওয়ার পর থেকে এতক্ষণ।</p></div>
+            <select id="quickUnlockHours" aria-label="দ্রুত unlock-এর সময়">
+              <option value="1">১ ঘণ্টা</option><option value="4">৪ ঘণ্টা</option><option value="12">১২ ঘণ্টা</option><option value="24">২৪ ঘণ্টা</option><option value="72">৩ দিন</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <h3>কীবোর্ড শর্টকাট ও ডান-ক্লিক মেনু</h3>
+          <ul class="howto">
+            <li><span class="kbd">Ctrl+Shift+L</span> — এই সাইটের লগইন বসান (একাধিক থাকলে তালিকা দেখাবে)</li>
+            <li><span class="kbd">Alt+Shift+O</span> — এই সাইটের 2FA কোড বসান</li>
+            <li><span class="kbd">Alt+Shift+G</span> — শক্ত পাসওয়ার্ড বানিয়ে বসান</li>
+            <li><span class="kbd">Alt+Shift+S</span> — SecureVault popup খুলুন</li>
+            <li>যেকোনো লেখার ঘরে <strong>ডান-ক্লিক</strong> → SecureVault: লগইন / 2FA কোড / শক্ত পাসওয়ার্ড</li>
+          </ul>
+          <div><button id="openShortcuts"><span data-icon="external"></span>শর্টকাট বদলান</button></div>
+        </div>
+
+        <form id="changePwForm" class="card stack" autocomplete="off">
+          <h3>Master password বদলান</h3>
+          <label for="curPw">বর্তমান master password</label>
+          <input id="curPw" type="password" autocomplete="current-password">
+          <label for="chPw">নতুন master password</label>
+          <input id="chPw" type="password" autocomplete="new-password">
+          <div class="meter" id="chPwMeter" data-score=""><span></span></div>
+          <label for="chPw2">আবার লিখুন</label>
+          <input id="chPw2" type="password" autocomplete="new-password">
+          <div><button type="submit" id="changePwBtn">বদলান</button></div>
+          <p class="small muted">Recovery key একই থাকবে। পুরোনো ব্যাকআপ ফাইল পুরোনো password দিয়েই খুলবে। Sync চালু থাকলে অন্য কম্পিউটারেও নতুন password চলবে।</p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Entry editor -->
+  <dialog id="editor">
+    <form id="editorForm" method="dialog" autocomplete="off">
+      <div class="dialog-head">
+        <h2 id="editorTitle">নতুন আইটেম</h2>
+        <button type="button" class="icon-btn" id="editorClose" title="বন্ধ করুন" aria-label="বন্ধ করুন"><span data-icon="x"></span></button>
+      </div>
+      <div id="editorBody"></div>
+      <div id="editorPlaceRow" class="row wrap" style="align-items:center;margin-top:10px" hidden>
+        <label for="editorPlace" style="margin:0">কোথায় রাখবেন</label>
+        <select id="editorPlace" style="width:auto"></select>
+      </div>
+      <p class="small muted" id="editorMeta"></p>
+      <p id="editorError" class="flash err" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="editorDelete" class="danger" hidden><span data-icon="trash"></span>মুছে ফেলুন</button>
+        <button type="button" id="editorShare" hidden><span data-icon="external"></span>শেয়ার করুন</button>
+        <span class="grow"></span>
+        <button type="button" id="editorCancel">বাতিল</button>
+        <button type="submit" class="primary" id="editorSave">সেভ করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Share one item -->
+  <dialog id="shareDialog">
+    <form method="dialog" class="stack" autocomplete="off">
+      <div class="dialog-head">
+        <h2>আইটেম শেয়ার করুন</h2>
+        <button type="submit" class="icon-btn" title="বন্ধ করুন" aria-label="বন্ধ করুন"><span data-icon="x"></span></button>
+      </div>
+      <p class="muted">আইটেমটা একটা নতুন ৬-শব্দের পাসফ্রেজ দিয়ে লক হবে। লেখা/ফাইল আর শব্দগুলো আলাদা পথে পাঠান। আগের পাসওয়ার্ড, passkey আর পরিবারের তথ্য যায় না।</p>
+      <div class="row wrap" style="align-items:center">
+        <label for="shareExpiry" style="margin:0">খোলা যাবে</label>
+        <select id="shareExpiry" style="width:auto">
+          <option value="1">১ দিন</option>
+          <option value="7" selected>৭ দিন</option>
+          <option value="30">৩০ দিন</option>
+          <option value="0">মেয়াদ ছাড়া</option>
+        </select>
+        <button type="button" id="shareMake" class="primary"><span data-icon="key"></span>শেয়ার তৈরি করুন</button>
+      </div>
+      <div id="shareResult" class="stack"></div>
+    </form>
+  </dialog>
+
+  <!-- Asks for another vault's master password (sync) -->
+  <dialog id="pwDialog">
+    <form id="pwDialogForm" method="dialog" autocomplete="off">
+      <h2 id="pwDialogTitle"></h2>
+      <p id="pwDialogText" class="muted"></p>
+      <label for="pwDialogInput">Master password</label>
+      <input id="pwDialogInput" type="password" autocomplete="off">
+      <div class="dialog-actions">
+        <span class="grow"></span>
+        <button type="button" id="pwDialogCancel">বাতিল</button>
+        <button type="submit" class="primary" id="pwDialogOk">ঠিক আছে</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

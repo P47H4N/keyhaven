@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Version, locale and vendor checks (tag must match manifest)
+        run: npm run check
+      - run: npm test
+      - name: Build Chrome, Edge and Firefox packages
+        run: npm run build
+      - name: SHA-256 sums
+        run: cd dist && sha256sum securevault-*.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \[" v "\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > dist/NOTES.md
+          printf '\n---\nVerify a download: `sha256sum -c SHA256SUMS.txt`. Rebuilding from this tag with `npm ci && npm run build` gives the same files.\n' >> dist/NOTES.md
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/securevault-*.zip dist/SHA256SUMS.txt --title "SecureVault $GITHUB_REF_NAME" --notes-file dist/NOTES.md

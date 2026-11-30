@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Version, locale, vendor and page checks
+        run: npm run check
+      - name: Lint and format
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests with coverage
+        run: npm run coverage
+      - name: Build Chrome, Edge and Firefox packages
+        run: npm run build
+      - name: End-to-end test in Chrome
+        run: xvfb-run --auto-servernum npm run e2e
+      - uses: actions/upload-artifact@v7
+        with:
+          name: securevault-builds
+          path: dist/*.zip

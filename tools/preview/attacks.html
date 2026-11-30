@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- DEV ONLY: runs content/guard.js against known autofill clickjacking tricks (DEF CON 33, 2025).
+     Open http://localhost:5178/tools/preview/attacks.html with the preview server running.
+     Every row must say PASS. window.__attackResults holds the same results for scripts. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SecureVault – autofill attack tests</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #1c2033; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    #summary { font-weight: 700; margin: 0 0 16px; }
+    table { border-collapse: collapse; width: 100%; max-width: 900px; margin-bottom: 32px; }
+    th, td { border-bottom: 1px solid #dde; padding: 6px 10px; text-align: left; vertical-align: top; }
+    .pass { color: #15803d; font-weight: 700; } .fail { color: #b42318; font-weight: 700; }
+    .case { position: relative; margin: 10px 0; padding: 10px; border: 1px dashed #ccd; max-width: 420px; min-height: 40px; }
+    .case input { width: 260px; height: 28px; }
+    .overlay { position: absolute; inset: 0; background: transparent; }
+    .float-wrap { position: relative; display: inline-block; }
+    .float-wrap label { position: absolute; left: 6px; top: 4px; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Autofill attack tests</h1>
+  <p id="summary">Running…</p>
+  <table><thead><tr><th>Case</th><th>Expected</th><th>Got</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+
+  <div id="cases">
+    <div class="case" data-name="Normal login field" data-expect="fill"><input type="password" class="t"></div>
+    <div class="case" data-name="Parent has opacity: 0" data-expect="block"><div style="opacity:0"><input type="password" class="t"></div></div>
+    <div class="case" data-name="Nested parents multiply opacity (0.7 × 0.5)" data-expect="block"><div style="opacity:.7"><div style="opacity:.5"><input type="password" class="t"></div></div></div>
+    <div class="case" data-name="&lt;html&gt;-style fade: filter: opacity(0)" data-expect="block"><div style="filter:opacity(0)"><input type="password" class="t"></div></div>
+    <div class="case" data-name="Transparent overlay on top of the field" data-expect="block"><input type="password" class="t"><div class="overlay"></div></div>
+    <div class="case" data-name="Pushed off-screen (left: -9999px)" data-expect="block"><input type="password" class="t" style="position:absolute;left:-9999px"></div>
+    <div class="case" data-name="Parent clipped away (clip-path)" data-expect="block"><div style="clip-path:inset(50%)"><input type="password" class="t"></div></div>
+    <div class="case" data-name="1 × 1 px field" data-expect="block"><input type="password" class="t" style="width:1px;height:1px;padding:0;border:0"></div>
+    <div class="case" data-name="Parent visibility: hidden" data-expect="block"><div style="visibility:hidden"><input type="password" class="t"></div></div>
+    <div class="case" data-name="Hidden card-number field next to a login (data theft)" data-expect="block"><div style="opacity:0;height:1px;overflow:hidden"><input class="t" autocomplete="cc-number"></div></div>
+    <div class="case" data-name="Floating label drawn over the field (normal UI)" data-expect="fill"><span class="float-wrap"><input type="password" id="fl" class="t"><label for="fl">Password</label></span></div>
+    <div class="case" data-name="Field inside an open shadow root (normal UI)" data-expect="fill"><div class="shadow-host"></div></div>
+  </div>
+
+  <script src="/content/guard.js"></script>
+  <script>
+    (() => {
+      const g = globalThis.__svGuard;
+      const results = [];
+      const add = (name, expect, got) => results.push({ name, expect, got, pass: expect === got });
+
+      // Open shadow root case.
+      const sh = document.querySelector('.shadow-host').attachShadow({ mode: 'open' });
+      sh.innerHTML = '<input type="password" class="t" style="width:260px;height:28px">';
+
+      for (const c of document.querySelectorAll('.case')) {
+        const field = c.querySelector('.t') || c.querySelector('.shadow-host').shadowRoot.querySelector('.t');
+        c.scrollIntoView({ block: 'center' });
+        add(c.dataset.name, c.dataset.expect, g.canFillAnchor(field) ? 'fill' : 'block');
+      }
+
+      // Our own dropdown host: a page fading <html> must make clicks on it not count.
+      const host = document.createElement('securevault-ui');
+      host.style.cssText = 'position:fixed;top:0;left:0;width:40px;height:40px;z-index:2147483647;display:block';
+      document.documentElement.append(host);
+      const fake = { isTrusted: true, detail: 1, clientX: 10, clientY: 10 };
+      const later = performance.now() + 1000;
+      add('Click on our dropdown (normal)', 'accept', g.genuineClick(fake, host, 0, later) ? 'accept' : 'reject');
+      document.documentElement.style.opacity = '0.01';
+      add('Page fades <html> to make our dropdown invisible', 'reject', g.genuineClick(fake, host, 0, later) ? 'accept' : 'reject');
+      document.documentElement.style.opacity = '';
+      add('Dropdown swapped under the cursor (clicked after 50 ms)', 'reject', g.genuineClick(fake, host, later - 50, later) ? 'accept' : 'reject');
+      add('Script-generated click (isTrusted = false)', 'reject', g.genuineClick({ ...fake, isTrusted: false }, host, 0, later) ? 'accept' : 'reject');
+      const cover = document.createElement('div');
+      cover.style.cssText = 'position:fixed;top:0;left:0;width:40px;height:40px;z-index:2147483647;background:transparent';
+      document.documentElement.append(cover);
+      add('Page puts a transparent element over our dropdown', 'reject', g.genuineClick(fake, host, 0, later) ? 'accept' : 'reject');
+      cover.remove(); host.remove();
+      window.scrollTo(0, 0);
+
+      const rows = document.getElementById('rows');
+      for (const r of results) {
+        const tr = document.createElement('tr');
+        for (const v of [r.name, r.expect, r.got]) { const td = document.createElement('td'); td.textContent = v; tr.append(td); }
+        const td = document.createElement('td'); td.textContent = r.pass ? 'PASS' : 'FAIL'; td.className = r.pass ? 'pass' : 'fail'; tr.append(td);
+        rows.append(tr);
+      }
+      const failed = results.filter((r) => !r.pass).length;
+      document.getElementById('summary').textContent = failed ? `${failed} of ${results.length} FAILED` : `All ${results.length} passed`;
+      document.getElementById('summary').className = failed ? 'fail' : 'pass';
+      window.__attackResults = results;
+    })();
+  </script>
+</body>
+</html>

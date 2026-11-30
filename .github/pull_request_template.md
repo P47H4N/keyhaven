@@ -1,0 +1,4 @@
+- [ ] `npm run check && npm run lint && npm run typecheck && npm test` pass
+- [ ] `CHANGELOG.md` updated under "Unreleased"
+- [ ] New UI text added in Bangla and English
+- [ ] No new permission, host or network request (or `PRIVACY.md` and `store/permissions.md` updated)
