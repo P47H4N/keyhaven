@@ -1,4 +1,4 @@
-# Keyhaven — Chrome পাসওয়ার্ড সুরক্ষা Extension (v0.9)
+# Keyhaven — Chrome পাসওয়ার্ড সুরক্ষা Extension (v0.10)
 
 Chrome-এর নিজের পাসওয়ার্ড সেভিং বন্ধ করে master password দিয়ে লক করা, পুরোপুরি local ও AES-256 encrypted একটা vault।
 কোনো সার্ভার নেই, কোনো analytics নেই। বাইরের লাইব্রেরি শুধু একটা: Argon2id-এর জন্য [hash-wasm](https://github.com/Daninet/hash-wasm) (MIT, `lib/vendor`-এ হুবহু রাখা)।

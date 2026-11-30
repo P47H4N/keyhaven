@@ -10,7 +10,7 @@ No account. No server. No analytics. Your vault never leaves your computer unles
 [![CI](https://github.com/mahfuz4223/keyhaven/actions/workflows/ci.yml/badge.svg)](https://github.com/mahfuz4223/keyhaven/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mahfuz4223/keyhaven/actions/workflows/codeql.yml/badge.svg)](https://github.com/mahfuz4223/keyhaven/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.9.0-informational)
+![Version](https://img.shields.io/badge/version-0.10.0-informational)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-success)
 ![Languages](https://img.shields.io/badge/UI-English%20%7C%20বাংলা-orange)
 

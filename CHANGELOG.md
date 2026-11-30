@@ -1,10 +1,12 @@
 # Changelog
 
-All notable changes to Keyhaven (named SecureVault up to 0.9.0). Versions before 0.7 were never tagged, so they have no date. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+All notable changes to Keyhaven (named SecureVault up to 0.9.0; 0.10.0 is the first Keyhaven release). Versions before 0.7 were never tagged, so they have no date. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/). The version in `manifest.json` and
 `package.json` must match the newest entry here (CI checks it).
 
 ## [Unreleased]
+
+## [0.10.0] - 2026-11-30
 
 ### Changed
 - Renamed from SecureVault to Keyhaven everywhere: extension name, Firefox add-on id (`keyhaven@mahfuz4223.github.io`), file types (`.khvault`, `.khshare`, `.khfamily`), code prefixes (`KHE-`, `KHID1:`, `khshare1:`) and internal format and crypto labels. Files and codes made by SecureVault 0.9.0 and earlier do not open in Keyhaven.
@@ -94,5 +96,5 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 ### Added
 - First version: master password, 24-word recovery key, lock / auto-lock, Chrome password saving off, Chrome CSV import, strict HTTPS-only autofill, save prompt, password generator.
 
-[Unreleased]: https://github.com/mahfuz4223/keyhaven/compare/v0.8.0...HEAD
-[0.8.0]: https://github.com/mahfuz4223/keyhaven/releases/tag/v0.8.0
+[Unreleased]: https://github.com/mahfuz4223/keyhaven/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/mahfuz4223/keyhaven/releases/tag/v0.10.0
