@@ -14,6 +14,6 @@ Never paste passwords, usernames, recovery words or vault files.
 **Steps to reproduce**
 1.
 
-**Version:** SecureVault (Settings → Help) / browser and version / OS
+**Version:** Keyhaven (Settings → Help) / browser and version / OS
 
 **Error log:** Settings → Help → Error log → "Copy" (it contains no secrets)

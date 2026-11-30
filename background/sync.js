@@ -246,7 +246,7 @@ export const cloudHandlers = {
     return { backup: backupFile(record) };
   },
 
-  /** The page wrote a backup somewhere SecureVault cannot see (the local folder). */
+  /** The page wrote a backup somewhere Keyhaven cannot see (the local folder). */
   async 'cloud:backedUp'({ auto }) {
     const now = Date.now();
     await chrome.storage.local.set(auto ? { lastBackupAt: now, lastAutoBackupAt: now } : { lastBackupAt: now });
@@ -264,11 +264,11 @@ export const cloudHandlers = {
 
 // ---------- automatic backups ----------
 // The vault record is already encrypted with the master password, so a backup can be
-// written while the vault is locked. Files go to Downloads/SecureVault/; only the newest
-// AUTO_BACKUPS_KEPT made by SecureVault are kept.
+// written while the vault is locked. Files go to Downloads/Keyhaven/; only the newest
+// AUTO_BACKUPS_KEPT made by Keyhaven are kept.
 
 export function backupFile(record, count = null) {
-  return { format: 'securevault-backup', version: 1, exportedAt: new Date().toISOString(), count, vault: record };
+  return { format: 'keyhaven-backup', version: 1, exportedAt: new Date().toISOString(), count, vault: record };
 }
 
 export async function scheduleAutoBackup(checkNow = false) {
@@ -282,7 +282,7 @@ export async function scheduleAutoBackup(checkNow = false) {
 export async function autoBackup({ force = false } = {}) {
   const { autoBackupDays, autoBackupTo = 'downloads' } = await getSettings();
   if (!autoBackupDays && !force) return false;
-  if (autoBackupTo === 'folder') return false; // the SecureVault page writes those (File System Access)
+  if (autoBackupTo === 'folder') return false; // the Keyhaven page writes those (File System Access)
   const record = await localGet('vault');
   if (!record) return false;
   const last = (await localGet('lastAutoBackupAt')) || 0;
@@ -295,7 +295,7 @@ export async function autoBackup({ force = false } = {}) {
     ? URL.createObjectURL(new Blob([text], { type: 'application/json' }))
     : `data:application/json;base64,${toB64(new TextEncoder().encode(text))}`;
   const id = await chrome.downloads.download({
-    url, filename: `SecureVault/securevault-backup-${new Date().toISOString().slice(0, 10)}.svault`,
+    url, filename: `Keyhaven/keyhaven-backup-${new Date().toISOString().slice(0, 10)}.khvault`,
     saveAs: false, conflictAction: 'uniquify',
   });
   if (url.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(url), 60000);

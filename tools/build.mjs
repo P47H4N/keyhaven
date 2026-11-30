@@ -1,4 +1,4 @@
-// Builds store-ready copies for Chrome, Edge and Firefox into dist/<browser>/ and dist/securevault-<browser>.zip.
+// Builds store-ready copies for Chrome, Edge and Firefox into dist/<browser>/ and dist/keyhaven-<browser>.zip.
 //   node tools/build.mjs            → all three
 //   node tools/build.mjs firefox    → one
 // Chrome and Edge use the same Manifest V3 package. Firefox needs a background page instead of a
@@ -19,7 +19,7 @@ function manifestFor(browser) {
   delete m.minimum_chrome_version;
   m.background = { scripts: ['background/service-worker.js'], type: 'module' };
   m.permissions = m.permissions.filter((p) => p !== 'offscreen');
-  m.browser_specific_settings = { gecko: { id: 'securevault@mahfuz4223.github.io', strict_min_version: '128.0' } };
+  m.browser_specific_settings = { gecko: { id: 'keyhaven@mahfuz4223.github.io', strict_min_version: '128.0' } };
   return m;
 }
 
@@ -89,6 +89,6 @@ for (const browser of targets) {
   for (const p of PARTS) cpSync(join(ROOT, p), join(out, p), { recursive: true });
   if (browser === 'firefox') rmSync(join(out, 'offscreen'), { recursive: true, force: true });
   writeFileSync(join(out, 'manifest.json'), `${JSON.stringify(manifestFor(browser), null, 2)}\n`);
-  writeFileSync(join(DIST, `securevault-${browser}.zip`), zipDir(out));
-  console.log(`${browser}: dist/${browser}/ and dist/securevault-${browser}.zip`);
+  writeFileSync(join(DIST, `keyhaven-${browser}.zip`), zipDir(out));
+  console.log(`${browser}: dist/${browser}/ and dist/keyhaven-${browser}.zip`);
 }

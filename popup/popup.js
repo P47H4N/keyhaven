@@ -17,9 +17,9 @@ const main = $('#main');
 
 // Non-secret UI preferences remembered between popup opens.
 const prefs = (() => {
-  try { return JSON.parse(localStorage.getItem('svPopupPrefs') || '{}'); } catch { return {}; }
+  try { return JSON.parse(localStorage.getItem('khPopupPrefs') || '{}'); } catch { return {}; }
 })();
-const savePrefs = () => localStorage.setItem('svPopupPrefs', JSON.stringify(prefs));
+const savePrefs = () => localStorage.setItem('khPopupPrefs', JSON.stringify(prefs));
 
 const S = {
   tabId: null,
@@ -29,7 +29,7 @@ const S = {
   query: '',
   filter: 'all', // all | login | card | note | identity | fav
   sort: prefs.sort === 'recent' ? 'recent' : 'name',
-  view: localStorage.getItem('svPopupTab') === 'otp' ? 'otp' : 'list', // reopen on the tab used last
+  view: localStorage.getItem('khPopupTab') === 'otp' ? 'otp' : 'list', // reopen on the tab used last
   otp: null, // the mounted authenticator
   entry: null, // full entry (with secrets) only while the detail/edit view is open
   gen: {
@@ -140,7 +140,7 @@ function go(view) {
   announcer.textContent = t(VIEW_NAMES[view] || '');
   if (view !== 'detail' && view !== 'edit') S.entry = null;
   if (view !== 'edit') S.prefill = null;
-  if (view === 'list' || view === 'otp') localStorage.setItem('svPopupTab', view);
+  if (view === 'list' || view === 'otp') localStorage.setItem('khPopupTab', view);
   S.otp?.destroy();
   S.otp = null;
   ({ list: listView, otp: otpView, gen: genView, more: moreView, detail: () => detailView(S.entry), edit: () => editView(S.entry) })[view]();
@@ -199,7 +199,7 @@ function lockedView({ forceMaster = false } = {}) {
     try {
       await send(usePin ? 'unlockPin' : 'unlock', usePin ? { pin: input.value } : { password: input.value });
       input.value = '';
-      S.view = localStorage.getItem('svPopupTab') === 'otp' ? 'otp' : 'list';
+      S.view = localStorage.getItem('khPopupTab') === 'otp' ? 'otp' : 'list';
       await render();
     } catch (e) {
       if (e.code === 'QUICK_LOCKED_OUT' || e.code === 'QUICK_UNAVAILABLE') {
@@ -771,7 +771,7 @@ function genView() {
     } }, icon('plus', 16), t('এই পাসওয়ার্ড দিয়ে নতুন লগইন সেভ করুন')),
     h('div', { class: 'section-title' }, h('span', {}, t('অপশন'))),
     options,
-    h('p', { class: 'hint' }, t('শর্টকাট: যেকোনো পাসওয়ার্ড ঘরে ডান-ক্লিক → “SecureVault: শক্ত পাসওয়ার্ড বানান ও বসান”, বা Alt+Shift+G।')));
+    h('p', { class: 'hint' }, t('শর্টকাট: যেকোনো পাসওয়ার্ড ঘরে ডান-ক্লিক → “Keyhaven: শক্ত পাসওয়ার্ড বানান ও বসান”, বা Alt+Shift+G।')));
   paintOptions();
   regenerate();
   copyBtn.focus();
@@ -841,7 +841,7 @@ function moreView() {
       settingRow('Clipboard মোছা', select('clipboardSeconds', [30, 60, 120, 300], (v) => t('{n} সেকেন্ড', { n: toBn(v) }))),
       h('div', { class: 'gen-row' }, h('label', {},
         h('span', {}, t('Passkey সেভ ও ব্যবহার'), h('small', { class: 'muted', style: 'display:block;font-size:12px;font-weight:400' },
-          t('{n}টা passkey সেভ করা · সাইট চাইলে SecureVault-এর উইন্ডো খুলবে', { n: toBn(S.entries.reduce((n, e) => n + (e.passkeys || 0), 0)) }))),
+          t('{n}টা passkey সেভ করা · সাইট চাইলে Keyhaven-এর উইন্ডো খুলবে', { n: toBn(S.entries.reduce((n, e) => n + (e.passkeys || 0), 0)) }))),
         h('input', { type: 'checkbox', class: 'switch', checked: S.status.settings.passkeys !== false, onchange: safe(async (ev) => {
           const r = await send('setSettings', { passkeys: ev.target.checked });
           S.status.settings = r.settings;
@@ -860,7 +860,7 @@ function moreView() {
     h('div', { class: 'group', style: 'margin-top:12px' },
       menu('lock', 'এখনই লক করুন', st.quick?.pin || st.quick?.hello ? t('PIN / Windows Hello দিয়ে আবার খোলা যাবে') : null, safe(async () => { await send('lock'); await render(); })),
       (st.quick?.pin || st.quick?.hello) && menu('lock', 'পুরোপুরি লক করুন', t('এরপর master password লাগবে'), safe(async () => { await send('lock', { full: true }); await render(); }), 'danger-item'),
-      menu('lock', 'প্যানিক লক', t('সব লক, clipboard মোছা, SecureVault-এর সব উইন্ডো বন্ধ'), safe(async () => { await send('panicLock'); window.close(); }), 'danger-item')),
+      menu('lock', 'প্যানিক লক', t('সব লক, clipboard মোছা, Keyhaven-এর সব উইন্ডো বন্ধ'), safe(async () => { await send('panicLock'); window.close(); }), 'danger-item')),
 
     h('div', { class: 'section-title' }, h('span', {}, t('কীবোর্ড শর্টকাট'))),
     h('div', { class: 'group' }, h('div', { class: 'keys' },

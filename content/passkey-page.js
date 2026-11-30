@@ -1,15 +1,15 @@
-// SecureVault passkeys: runs in the page's own JavaScript world (manifest "world": "MAIN").
+// Keyhaven passkeys: runs in the page's own JavaScript world (manifest "world": "MAIN").
 // It wraps navigator.credentials.create() / get() so a site's passkey request can be answered
-// by SecureVault. It holds no secrets and makes no decisions: it forwards the request to
+// by Keyhaven. It holds no secrets and makes no decisions: it forwards the request to
 // passkey-relay.js (the extension's isolated world), which asks the service worker. The user
-// approves or declines in SecureVault's own window. If SecureVault does not take the request
+// approves or declines in Keyhaven's own window. If Keyhaven does not take the request
 // (no matching passkey, the user picks "another device", an unsupported algorithm),
 // the browser's own passkey dialog runs exactly as before.
 (() => {
   if (location.protocol !== 'https:' || window.top !== window) return;
   const creds = navigator.credentials;
   if (!creds || typeof creds.create !== 'function' || typeof window.PublicKeyCredential !== 'function') return;
-  if (creds.create.__secureVault) return;
+  if (creds.create.__keyhaven) return;
 
   const nativeCreate = creds.create.bind(creds);
   const nativeGet = creds.get.bind(creds);
@@ -41,7 +41,7 @@
   let seq = 0;
   const waiting = new Map();
   window.addEventListener('message', (ev) => {
-    if (ev.source !== window || ev.data?.__secureVault !== 'pk-res') return;
+    if (ev.source !== window || ev.data?.__keyhaven !== 'pk-res') return;
     const w = waiting.get(ev.data.id);
     if (!w) return;
     waiting.delete(ev.data.id);
@@ -52,11 +52,11 @@
     return new Promise((resolve) => {
       const id = `${Date.now().toString(36)}-${++seq}`;
       waiting.set(id, resolve);
-      window.postMessage({ __secureVault: 'pk-req', id, kind, options }, location.origin);
+      window.postMessage({ __keyhaven: 'pk-req', id, kind, options }, location.origin);
       signal?.addEventListener('abort', () => {
         if (!waiting.has(id)) return;
         waiting.delete(id);
-        window.postMessage({ __secureVault: 'pk-req', id, kind: 'cancel' }, location.origin);
+        window.postMessage({ __keyhaven: 'pk-req', id, kind: 'cancel' }, location.origin);
         resolve({ aborted: true });
       }, { once: true });
     });
@@ -144,7 +144,7 @@
     if (r.aborted) throw signal?.reason ?? new DOMException('The operation was aborted.', 'AbortError');
     if (r.result) return credentialFrom(r.result, kind);
     if (r.error) throw new DOMException(r.message || 'The operation either timed out or was not allowed.', r.error);
-    return fallback(); // SecureVault did not take it: the browser's own dialog
+    return fallback(); // Keyhaven did not take it: the browser's own dialog
   }
 
   const wrappedCreate = function create(options) {
@@ -155,7 +155,7 @@
     if (!options?.publicKey) return nativeGet(options);
     return handle('get', options, () => nativeGet(options));
   };
-  Object.defineProperty(wrappedCreate, '__secureVault', { value: true });
+  Object.defineProperty(wrappedCreate, '__keyhaven', { value: true });
   try {
     Object.defineProperty(creds, 'create', { value: wrappedCreate, configurable: true, writable: true });
     Object.defineProperty(creds, 'get', { value: wrappedGet, configurable: true, writable: true });

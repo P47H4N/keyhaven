@@ -91,7 +91,7 @@ export async function setupVault(extPage, master, { onRecoveryWords } = {}) {
 }
 
 /**
- * Centres of the buttons with class `cls` inside SecureVault's closed shadow root (via DevTools).
+ * Centres of the buttons with class `cls` inside Keyhaven's closed shadow root (via DevTools).
  * For a cross-site iframe (its own process), pass the frame: its DevTools session is used and
  * the centres are moved by the iframe element's position, so they are page coordinates.
  */

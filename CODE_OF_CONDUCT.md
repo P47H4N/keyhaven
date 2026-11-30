@@ -1,6 +1,6 @@
 # Code of Conduct
 
-SecureVault follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+Keyhaven follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 In short:
 
@@ -18,5 +18,5 @@ If someone's behaviour worries you, contact the maintainer
 ([@mahfuz4223](https://github.com/mahfuz4223)) privately through the contact details on their GitHub profile.
 Reports are kept confidential.
 
-For **security** problems, use [Security → Report a vulnerability](https://github.com/mahfuz4223/securevault/security/advisories/new)
+For **security** problems, use [Security → Report a vulnerability](https://github.com/mahfuz4223/keyhaven/security/advisories/new)
 instead (see [SECURITY.md](SECURITY.md)).

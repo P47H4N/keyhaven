@@ -48,7 +48,7 @@ async function shoot(lang) {
   const { browser, extPage, sitePage, errors } = await launchExtension({ viewport: VIEW });
   try {
     const lead = await extPage('pages/help.html');
-    await lead.evaluate((l) => localStorage.setItem('svLang', l), lang);
+    await lead.evaluate((l) => localStorage.setItem('khLang', l), lang);
     await lead.close();
 
     const { page } = await setupVault(extPage, MASTER, {
@@ -97,7 +97,7 @@ async function promos() {
         padding:0 ${big ? 110 : 34}px;box-sizing:border-box;font-family:system-ui,sans-serif;color:#fff;
         background:radial-gradient(circle at 20% 20%, #2b7a5f, #123f33 70%)">
         <img src="data:image/png;base64,${icon}" style="width:${big ? 200 : 104}px;height:${big ? 200 : 104}px;flex:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))">
-        <div><div style="font-size:${big ? 72 : 34}px;font-weight:800;letter-spacing:-.02em">SecureVault</div>
+        <div><div style="font-size:${big ? 72 : 34}px;font-weight:800;letter-spacing:-.02em">Keyhaven</div>
         <div style="font-size:${big ? 34 : 17}px;opacity:.92;margin-top:${big ? 10 : 4}px;line-height:1.3">${big ? 'Your passwords, passkeys and 2FA codes,<br>locked on your own computer.' : 'Passwords, passkeys &amp; 2FA,<br>locked on your own computer.'}</div>
         ${big ? '<div style="font-size:24px;opacity:.75;margin-top:22px">No server · No tracking · Open source · বাংলা &amp; English</div>' : ''}</div>
       </body></html>`);

@@ -1,16 +1,16 @@
 # Store listing (বাংলা)
 
-**নাম:** SecureVault: পাসওয়ার্ড ম্যানেজার ও Authenticator
+**নাম:** Keyhaven: পাসওয়ার্ড ম্যানেজার ও Authenticator
 
 **ছোট বর্ণনা (১৩২ অক্ষরের মধ্যে):**
 আপনার কম্পিউটারেই encrypted পাসওয়ার্ড, passkey ও 2FA কোড। কোনো সার্ভার নেই, কোনো ট্র্যাকিং নেই। বাংলা ও English।
 
 **বর্ণনা:**
 
-SecureVault আপনার পাসওয়ার্ড, passkey আর ২-ধাপের কোড আপনার নিজের কম্পিউটারে একটা encrypted
-ভল্টে রাখে, একটা master password দিয়ে লক করা। SecureVault-এর কোনো সার্ভার নেই, কোনো ট্র্যাকিং নেই।
+Keyhaven আপনার পাসওয়ার্ড, passkey আর ২-ধাপের কোড আপনার নিজের কম্পিউটারে একটা encrypted
+ভল্টে রাখে, একটা master password দিয়ে লক করা। Keyhaven-এর কোনো সার্ভার নেই, কোনো ট্র্যাকিং নেই।
 
-কেন SecureVault
+কেন Keyhaven
 • শক্ত encryption: AES-256-GCM, master password-এ Argon2id।
 • নিরাপদ autofill: শুধু হুবহু সেই HTTPS সাইটে, শুধু আপনি ক্লিক করলে; লুকানো বা ঢাকা ঘরে কখনো না।
 • নকল সাইটের সতর্কতা: paypa1.com-এর মতো ঠিকানায় সাবধান করে।
@@ -25,4 +25,4 @@ SecureVault আপনার পাসওয়ার্ড, passkey আর ২-�
 গোপনীয়তা
 কিছুই সংগ্রহ করা হয় না। বাইরে যায় শুধু ঐচ্ছিক breach চেক (hash-এর প্রথম ৫ অক্ষর) আর আপনি চালু করলে Google Drive sync। Open source, MIT লাইসেন্স।
 
-Privacy policy: https://github.com/mahfuz4223/securevault/blob/main/PRIVACY.md
+Privacy policy: https://github.com/mahfuz4223/keyhaven/blob/main/PRIVACY.md

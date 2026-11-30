@@ -1,10 +1,13 @@
 # Changelog
 
-All notable changes to SecureVault. Versions before 0.7 were never tagged, so they have no date. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+All notable changes to Keyhaven (named SecureVault up to 0.9.0). Versions before 0.7 were never tagged, so they have no date. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/). The version in `manifest.json` and
 `package.json` must match the newest entry here (CI checks it).
 
 ## [Unreleased]
+
+### Changed
+- Renamed from SecureVault to Keyhaven everywhere: extension name, Firefox add-on id (`keyhaven@mahfuz4223.github.io`), file types (`.khvault`, `.khshare`, `.khfamily`), code prefixes (`KHE-`, `KHID1:`, `khshare1:`) and internal format and crypto labels. Files and codes made by SecureVault 0.9.0 and earlier do not open in Keyhaven.
 
 ## [0.9.0] - 2026-11-30
 
@@ -34,7 +37,7 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 - The vault page's import, backup, restore and sync code moved to `options/data.js` (`options.js`: 1,778 → about 1,140 lines).
 - The coverage gate applies to `lib/`; the handler tests also run `background/` but are not part of the percentage.
 - Filter chips, generator modes and the item-type bar are toggle buttons for screen readers; the popup announces view changes.
-- Firefox add-on id is now `securevault@mahfuz4223.github.io`.
+- Firefox add-on id is now `keyhaven@mahfuz4223.github.io`.
 
 ### Fixed
 - The "vault is locked" hint under a login field no longer blocks clicks on the password field below it.
@@ -55,8 +58,8 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 
 ### Added
 - Emergency access: a secret split into K-of-N printed codes (Shamir).
-- Share one item as `svshare1:` text or a `.svshare` file, locked with a 6-word passphrase and an expiry.
-- Family vault: a shared encrypted `.svfamily` file with P-256 ECDH key wrapping and key rotation on removal.
+- Share one item as `khshare1:` text or a `.khshare` file, locked with a 6-word passphrase and an expiry.
+- Family vault: a shared encrypted `.khfamily` file with P-256 ECDH key wrapping and key rotation on removal.
 - Google Drive (`appDataFolder`) cloud sync with dated backups.
 
 ## [0.5.0]
@@ -91,5 +94,5 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 ### Added
 - First version: master password, 24-word recovery key, lock / auto-lock, Chrome password saving off, Chrome CSV import, strict HTTPS-only autofill, save prompt, password generator.
 
-[Unreleased]: https://github.com/mahfuz4223/securevault/compare/v0.8.0...HEAD
-[0.8.0]: https://github.com/mahfuz4223/securevault/releases/tag/v0.8.0
+[Unreleased]: https://github.com/mahfuz4223/keyhaven/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/mahfuz4223/keyhaven/releases/tag/v0.8.0

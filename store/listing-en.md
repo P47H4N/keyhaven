@@ -1,6 +1,6 @@
 # Store listing (English)
 
-**Name:** SecureVault: Password Manager & Authenticator
+**Name:** Keyhaven: Password Manager & Authenticator
 
 **Short description (max 132 chars):**
 Encrypted, local password manager with passkeys and 2FA codes. No server, no tracking. Bangla & English.
@@ -9,10 +9,10 @@ Encrypted, local password manager with passkeys and 2FA codes. No server, no tra
 
 **Description:**
 
-SecureVault keeps your passwords, passkeys and 2-step codes in an encrypted vault on your own
-computer, locked by one master password. There is no SecureVault server and no tracking.
+Keyhaven keeps your passwords, passkeys and 2-step codes in an encrypted vault on your own
+computer, locked by one master password. There is no Keyhaven server and no tracking.
 
-WHY SECUREVAULT
+WHY KEYHAVEN
 • Strong encryption: AES-256-GCM, master password stretched with Argon2id.
 • Safe autofill: only on the exact HTTPS site you saved, only when you click, and never into hidden
   or covered fields (protects against clickjacking tricks).
@@ -32,8 +32,8 @@ PRIVACY
 Nothing is collected. The only network requests are the optional breach check (first 5 characters
 of a hash) and Google Drive sync if you turn it on. Open source, MIT licensed.
 
-Privacy policy: https://github.com/mahfuz4223/securevault/blob/main/PRIVACY.md
-Source code: https://github.com/mahfuz4223/securevault
+Privacy policy: https://github.com/mahfuz4223/keyhaven/blob/main/PRIVACY.md
+Source code: https://github.com/mahfuz4223/keyhaven
 
 ## Images to upload
 

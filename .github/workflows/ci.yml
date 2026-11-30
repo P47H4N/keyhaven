@@ -29,5 +29,5 @@ jobs:
         run: xvfb-run --auto-servernum npm run e2e
       - uses: actions/upload-artifact@v7
         with:
-          name: securevault-builds
+          name: keyhaven-builds
           path: dist/*.zip

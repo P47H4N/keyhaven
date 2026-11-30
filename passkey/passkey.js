@@ -1,4 +1,4 @@
-// SecureVault's passkey window: a site asked to create or use a passkey, and the user
+// Keyhaven's passkey window: a site asked to create or use a passkey, and the user
 // decides here. This is an extension window, so the website cannot draw over it or click
 // in it for the user (the clickjacking that page-drawn prompts are open to).
 import { send, h, $, icon, errorText, flash, bindReveal, formatDate, t, translateDom, setLang } from '../lib/ui.js';
@@ -119,7 +119,7 @@ function createView() {
   if (view.excluded) {
     mount(
       siteBlock(t('এই অ্যাকাউন্টের passkey আগে থেকেই আছে')),
-      h('p', { class: 'pk-warn' }, t('{site}-এর এই অ্যাকাউন্টের একটা passkey SecureVault-এ আগেই সেভ করা আছে। নতুন বানানোর দরকার নেই।', { site: view.rpId })),
+      h('p', { class: 'pk-warn' }, t('{site}-এর এই অ্যাকাউন্টের একটা passkey Keyhaven-এ আগেই সেভ করা আছে। নতুন বানানোর দরকার নেই।', { site: view.rpId })),
       h('div', { class: 'flash err', id: 'pkMsg', hidden: true }),
       actions(h('button', { class: 'primary block', onclick: () => finish('pk:approve', {}) }, t('ঠিক আছে'))));
     return;
@@ -161,7 +161,7 @@ function getView() {
   const choices = view.choices || [];
   if (!choices.length) {
     mount(siteBlock(t('এই সাইটের কোনো passkey পাওয়া যায়নি')),
-      h('p', { class: 'muted' }, t('SecureVault-এ {site}-এর কোনো passkey নেই। অন্য ডিভাইস ব্যবহার করুন।', { site: view.rpId })),
+      h('p', { class: 'muted' }, t('Keyhaven-এ {site}-এর কোনো passkey নেই। অন্য ডিভাইস ব্যবহার করুন।', { site: view.rpId })),
       actions(null));
     return;
   }
@@ -199,7 +199,7 @@ async function load() {
   if (view.settings?.language) setLang(view.settings.language);
   translateDom(document.body);
   $('#kind').textContent = view.kind === 'create' ? t('নতুন passkey') : t('Passkey দিয়ে সাইন-ইন');
-  document.title = `SecureVault · ${view.rpId}`;
+  document.title = `Keyhaven · ${view.rpId}`;
   if (!view.unlocked) unlockView();
   else if (view.kind === 'create') createView();
   else getView();

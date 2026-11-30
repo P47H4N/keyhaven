@@ -211,7 +211,7 @@ export async function afterUnlock() {
 // ---------- weekly security nudge (off by default; needs the optional "notifications" permission) ----------
 
 export const NUDGE_ALARM = 'nudge';
-export const NUDGE_NOTIFICATION = 'sv-nudge';
+export const NUDGE_NOTIFICATION = 'kh-nudge';
 
 export async function scheduleNudge() {
   const { weeklyNudge } = await getSettings();

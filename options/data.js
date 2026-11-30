@@ -53,7 +53,7 @@ $('#wipeChrome').addEventListener('click', async () => {
   if (!granted) {
     return flash(flashEl, t('অনুমতি না দেওয়ায় মোছা যায়নি। “নিজে হাতে মুছব” দিয়ে Chrome-এর পাসওয়ার্ড পেজ থেকে মুছুন।'), 'warn', 0);
   }
-  const ok = confirm(t('Chrome-এ সেভ করা সব পাসওয়ার্ড মুছে ফেলবেন?\n\nSecureVault-এর পাসওয়ার্ড থাকবে, কিন্তু Chrome-এর কপি (সিঙ্ক চালু থাকলে Google অ্যাকাউন্টেরটাও) স্থায়ীভাবে মুছে যাবে।'));
+  const ok = confirm(t('Chrome-এ সেভ করা সব পাসওয়ার্ড মুছে ফেলবেন?\n\nKeyhaven-এর পাসওয়ার্ড থাকবে, কিন্তু Chrome-এর কপি (সিঙ্ক চালু থাকলে Google অ্যাকাউন্টেরটাও) স্থায়ীভাবে মুছে যাবে।'));
   if (!ok) return;
   try {
     await chrome.browsingData.removePasswords({});
@@ -70,7 +70,7 @@ $('#wipeChrome').addEventListener('click', async () => {
 $('#exportBackup').addEventListener('click', async () => {
   try {
     const { backup } = await send('exportBackup');
-    downloadJson(backup, `securevault-backup-${backup.exportedAt.slice(0, 10)}.svault`);
+    downloadJson(backup, `keyhaven-backup-${backup.exportedAt.slice(0, 10)}.khvault`);
     paintLastBackup();
     toast(t('{n}টা আইটেমের ব্যাকআপ ডাউনলোড হয়েছে', { n: backup.count }));
   } catch (e) { handleError(e); }
@@ -106,7 +106,7 @@ export async function paintLastBackup() {
   if (st.autoBackupDays) {
     text = st.lastAutoBackupAt ? `${t('শেষ আপনা-আপনি ব্যাকআপ')}: ${formatDate(st.lastAutoBackupAt)}` : t('প্রথম ব্যাকআপ এক মিনিটের মধ্যে নেওয়া হবে।');
     if (!where[st.autoBackupTo]) text = t('{name} connect করা নেই, তাই ব্যাকআপ হচ্ছে না। Sync পেজ থেকে connect করুন, অথবা অন্য জায়গা বাছুন।', { name });
-    else if (st.autoBackupTo === 'folder') text += ` · ${t('লোকাল ফোল্ডারে ব্যাকআপ হয় SecureVault-এর এই পেজ খোলা থাকলে।')}`;
+    else if (st.autoBackupTo === 'folder') text += ` · ${t('লোকাল ফোল্ডারে ব্যাকআপ হয় Keyhaven-এর এই পেজ খোলা থাকলে।')}`;
   }
   $('#autoBackupStatus').textContent = text;
   $('#autoBackupStatus').classList.toggle('warn-text', !!st.autoBackupDays && !where[st.autoBackupTo]);
@@ -152,7 +152,7 @@ $('#autoBackupNow').addEventListener('click', async () => {
   try {
     const ok = to === 'folder' ? !!(await folderBackupNow({ auto: true })) : (await send('autoBackupNow')).ok;
     const done = {
-      downloads: t('ব্যাকআপ Downloads/SecureVault ফোল্ডারে রাখা হয়েছে'),
+      downloads: t('ব্যাকআপ Downloads/Keyhaven ফোল্ডারে রাখা হয়েছে'),
       gdrive: t('Google Drive-এ ব্যাকআপ রাখা হয়েছে'),
       folder: t('লোকাল ফোল্ডারে ব্যাকআপ রাখা হয়েছে'),
     }[to];
@@ -234,12 +234,12 @@ async function restoreFrom(src, b) {
   } catch (e) { handleError(e); }
 }
 
-// ---------- emergency kit (printed, never saved as a file by SecureVault) ----------
+// ---------- emergency kit (printed, never saved as a file by Keyhaven) ----------
 
 function printKit(words) {
   const line = (label) => h('div', { class: 'kit-line' }, h('span', {}, label), h('span', { class: 'kit-blank' }));
   const kit = h('div', { id: 'printKit' },
-    h('h1', {}, t('SecureVault জরুরি কিট')),
+    h('h1', {}, t('Keyhaven জরুরি কিট')),
     h('p', {}, `${t('তৈরি')}: ${formatDate(Date.now())}`),
     h('p', { class: 'kit-warn' }, t('এই কাগজ দিয়ে আপনার সব পাসওয়ার্ড খোলা যায়। আলমারি, লকার বা অন্য নিরাপদ জায়গায় রাখুন। ছবি তুলবেন না, কাউকে দেবেন না।')),
     h('h2', {}, t('Recovery key (২৪টা শব্দ)')),
@@ -250,7 +250,7 @@ function printKit(words) {
     line(t('Sync ফাইল কোথায় (Drive / OneDrive ফোল্ডার)')),
     h('h2', {}, t('Vault ফেরত আনার ধাপ')),
     h('ol', {},
-      h('li', {}, t('Chrome, Edge বা Firefox-এ SecureVault extension ইনস্টল করুন।')),
+      h('li', {}, t('Chrome, Edge বা Firefox-এ Keyhaven extension ইনস্টল করুন।')),
       h('li', {}, t('Master password মনে থাকলে: সেটআপে “Sync ফাইল থেকে শুরু করুন”, অথবা নতুন vault বানিয়ে “ব্যাকআপ ও রিস্টোর” থেকে ব্যাকআপ ফাইল রিস্টোর করুন।')),
       h('li', {}, t('Master password ভুলে গেলে: লক পেজে “Master password ভুলে গেছেন?” চেপে ওপরের ২৪টা শব্দ লিখুন, তারপর নতুন master password দিন।'))));
   document.body.append(kit);
@@ -292,13 +292,13 @@ $('#restoreForm').addEventListener('submit', async (ev) => {
 // The file handle lives in IndexedDB (extension pages only). The service worker does the
 // merging and the crypto; this page only reads and writes the encrypted file.
 
-export const SYNC_TYPES = [{ description: 'SecureVault sync', accept: { 'application/json': ['.svault'] } }];
+export const SYNC_TYPES = [{ description: 'Keyhaven sync', accept: { 'application/json': ['.khvault'] } }];
 export const syncSupported = () => typeof window.showSaveFilePicker === 'function' && typeof indexedDB !== 'undefined';
 const folderSupported = () => typeof window.showDirectoryPicker === 'function' && typeof indexedDB !== 'undefined';
 
 function idb() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('securevault', 1);
+    const req = indexedDB.open('keyhaven', 1);
     req.onupgradeneeded = () => req.result.createObjectStore('kv');
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -377,7 +377,7 @@ async function folderProvider({ interactive = false } = {}) {
   return folderProviderFor(handle);
 }
 
-/** Write today's dated backup into the folder's "SecureVault backups". */
+/** Write today's dated backup into the folder's "Keyhaven backups". */
 async function folderBackupNow({ auto = false, provider = null } = {}) {
   const p = provider || await folderProvider({ interactive: true });
   if (!p.canBackup) throw Object.assign(new Error(), { code: 'FOLDER_NO_BACKUPS' });
@@ -472,7 +472,7 @@ async function linkHandle(handle) {
 async function linkSyncFolder() {
   try {
     if (!folderSupported()) throw Object.assign(new Error(), { code: 'SYNC_UNSUPPORTED' });
-    await linkHandle(await window.showDirectoryPicker({ id: 'securevault-sync', mode: 'readwrite' }));
+    await linkHandle(await window.showDirectoryPicker({ id: 'keyhaven-sync', mode: 'readwrite' }));
   } catch (e) {
     if (e?.name === 'AbortError') return;
     handleError(e);
@@ -556,7 +556,7 @@ export async function renderCloud() {
     providerCard(card, {
       logo: 'cloud', title: 'Google Drive', connected: false,
       intro: [
-        h('p', { class: 'small' }, t('একবার connect করলেই হলো। SecureVault নিজেই প্রতি ৫ মিনিটে আর প্রতিটা বদলের পর sync করে, এই পেজ খোলা না থাকলেও। Drive-এর একটা লুকানো অ্যাপ-ফোল্ডারে শুধু encrypted ফাইল যায় — SecureVault ছাড়া কেউ ফোল্ডারটা দেখে না।')),
+        h('p', { class: 'small' }, t('একবার connect করলেই হলো। Keyhaven নিজেই প্রতি ৫ মিনিটে আর প্রতিটা বদলের পর sync করে, এই পেজ খোলা না থাকলেও। Drive-এর একটা লুকানো অ্যাপ-ফোল্ডারে শুধু encrypted ফাইল যায় — Keyhaven ছাড়া কেউ ফোল্ডারটা দেখে না।')),
         c.configured ? '' : h('p', { class: 'flash warn' }, t(errorText({ code: 'CLOUD_NOT_CONFIGURED' })),
           c.redirectUrl ? [h('br'), t('Redirect URI'), ': ', h('span', { class: 'mono' }, c.redirectUrl)] : ''),
       ],
@@ -618,7 +618,7 @@ async function renderFolderCard() {
         h('ol', { class: 'howto' },
           h('li', {}, t('“Connect” চেপে ফোল্ডারটা বাছুন, যেমন'), ' ', h('span', { class: 'mono' }, 'G:\\My Drive')),
           h('li', {}, t('অন্য কম্পিউটারে একই ফোল্ডার বাছুন, অথবা সেটআপের সময় “Sync ফাইল থেকে শুরু করুন”।'))),
-        h('p', { class: 'small muted' }, t('Sync হয় SecureVault-এর এই পেজ খোলা থাকলে: খুললেই, কিছু বদলালেই, আর প্রতি মিনিটে একবার।')),
+        h('p', { class: 'small muted' }, t('Sync হয় Keyhaven-এর এই পেজ খোলা থাকলে: খুললেই, কিছু বদলালেই, আর প্রতি মিনিটে একবার।')),
       ],
       actions: [
         h('button', { class: 'primary', disabled: !folderSupported() || null, onclick: linkSyncFolder }, icon('folder'), t('Connect')),

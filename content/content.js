@@ -1,4 +1,4 @@
-// SecureVault content script (HTTPS pages and their HTTPS frames). Needs content/guard.js loaded first.
+// Keyhaven content script (HTTPS pages and their HTTPS frames). Needs content/guard.js loaded first.
 // In an iframe it only shows the fill list (logins for the frame's own site, cards, addresses);
 // save offers, lookalike warnings and keyboard/menu actions stay with the top page.
 // - Shows a small list under login, 2FA, card and address fields; filling happens only when the user clicks.
@@ -8,8 +8,8 @@
 // It never stores passwords: it asks the service worker for one entry at the moment of filling,
 // and the service worker only answers for entries whose site matches this page.
 (() => {
-  if (window.__secureVaultLoaded) return;
-  window.__secureVaultLoaded = true;
+  if (window.__keyhavenLoaded) return;
+  window.__keyhavenLoaded = true;
   if (location.protocol !== 'https:') return;
   const inFrame = window.top !== window;
 
@@ -18,11 +18,11 @@
   let lang = 'bn';
   const EN = {
     'বন্ধ করুন': 'Close',
-    'Vault লক আছে। Toolbar-এ SecureVault আইকন চেপে unlock করুন, তারপর এখানে আবার ক্লিক করুন।': 'The vault is locked. Click the SecureVault icon in the toolbar to unlock, then click here again.',
+    'Vault লক আছে। Toolbar-এ Keyhaven আইকন চেপে unlock করুন, তারপর এখানে আবার ক্লিক করুন।': 'The vault is locked. Click the Keyhaven icon in the toolbar to unlock, then click here again.',
     '(ইউজারনেম নেই)': '(no username)',
     'শক্ত পাসওয়ার্ড বানান': 'Suggest a strong password',
     'নতুন, এলোমেলো, ২০ অক্ষরের': 'New, random, 20 characters',
-    'পাসওয়ার্ড বসানো হয়েছে। সাইন-আপ শেষ হলে SecureVault সেভ করার প্রস্তাব দেবে।': 'Password filled. SecureVault will offer to save it when you finish signing up.',
+    'পাসওয়ার্ড বসানো হয়েছে। সাইন-আপ শেষ হলে Keyhaven সেভ করার প্রস্তাব দেবে।': 'Password filled. Keyhaven will offer to save it when you finish signing up.',
     '2FA কোড': '2FA code',
     'আপডেট হয়েছে ✓': 'Updated ✓',
     'সেভ হয়েছে ✓': 'Saved ✓',
@@ -35,11 +35,11 @@
     'সাবধান — নকল সাইট হতে পারে': 'Careful — this may be a fake site',
     'বুঝেছি, এখানে কিছু দেব না': 'Got it, I won’t enter anything',
     'এই সাইট ঠিক আছে': 'This site is fine',
-    'এই ঘরটা লুকানো বা অন্য কিছুর নিচে ঢাকা, তাই SecureVault এখানে কিছু বসায়নি।': 'This field is hidden or covered by something else, so SecureVault did not fill it.',
+    'এই ঘরটা লুকানো বা অন্য কিছুর নিচে ঢাকা, তাই Keyhaven এখানে কিছু বসায়নি।': 'This field is hidden or covered by something else, so Keyhaven did not fill it.',
     'Passkey': 'Passkey',
     'Passkey দিয়ে সাইন-ইন হচ্ছে…': 'Signing in with your passkey…',
     'Passkey ব্যবহার করা যায়নি। পেজটা আবার লোড করে চেষ্টা করুন।': 'The passkey could not be used. Reload the page and try again.',
-    'এই ফর্মটা অন্য সাইটের ফ্রেমে, আর সেটা পুরোপুরি দেখা যাচ্ছে কিনা বোঝা যায়নি — তাই SecureVault এখানে কিছু বসায়নি।': 'This form is in a frame, and SecureVault could not confirm the frame is fully visible — so it did not fill it.',
+    'এই ফর্মটা অন্য সাইটের ফ্রেমে, আর সেটা পুরোপুরি দেখা যাচ্ছে কিনা বোঝা যায়নি — তাই Keyhaven এখানে কিছু বসায়নি।': 'This form is in a frame, and Keyhaven could not confirm the frame is fully visible — so it did not fill it.',
   };
   const T = (s) => (lang === 'en' ? EN[s] ?? s : s);
   const setLang = (l) => { if (l === 'en' || l === 'bn') lang = l; };
@@ -276,7 +276,7 @@
   let host = null;
   function shadow() {
     if (root) return root;
-    host = document.createElement('securevault-ui');
+    host = document.createElement('keyhaven-ui');
     // !important so a page stylesheet can't make our UI transparent or move it under something.
     for (const [k, v] of [['all', 'initial'], ['position', 'fixed'], ['top', '0'], ['left', '0'], ['width', '0'], ['height', '0'],
       ['z-index', '2147483647'], ['opacity', '1'], ['visibility', 'visible'], ['display', 'block'], ['filter', 'none'],
@@ -358,7 +358,7 @@
       if (!body.length && (lockedHintShown || kind === 'identity' || kind === 'card')) return;
       if (!lockedHintShown) {
         lockedHintShown = true;
-        body.push(el('div', { class: 'msg' }, T('Vault লক আছে। Toolbar-এ SecureVault আইকন চেপে unlock করুন, তারপর এখানে আবার ক্লিক করুন।')));
+        body.push(el('div', { class: 'msg' }, T('Vault লক আছে। Toolbar-এ Keyhaven আইকন চেপে unlock করুন, তারপর এখানে আবার ক্লিক করুন।')));
       }
     } else {
       // The site is waiting for a passkey sign-in (conditional mediation): offer them first.
@@ -376,7 +376,7 @@
     const pickable = body.some((n) => n.tagName === 'BUTTON');
     dropdown = el('div', { class: pickable ? 'box' : 'box passthrough', role: pickable ? 'listbox' : 'status' },
       // In a frame, say whose form this is: the frame's site is what gets the data.
-      header(inFrame ? `SecureVault · ${location.hostname}` : 'SecureVault', () => { dismissedHere = true; closeDropdown(); }), ...body);
+      header(inFrame ? `Keyhaven · ${location.hostname}` : 'Keyhaven', () => { dismissedHere = true; closeDropdown(); }), ...body);
     shadow().append(dropdown);
     shownAt = performance.now();
     placeDropdown();
@@ -387,12 +387,12 @@
     closeDropdown();
     // The field must still be visible and uncovered at the moment of filling.
     if (target && guard && !guard.canFillAnchor(target)) {
-      toast(T('এই ঘরটা লুকানো বা অন্য কিছুর নিচে ঢাকা, তাই SecureVault এখানে কিছু বসায়নি।'), 4500);
+      toast(T('এই ঘরটা লুকানো বা অন্য কিছুর নিচে ঢাকা, তাই Keyhaven এখানে কিছু বসায়নি।'), 4500);
       return;
     }
     // In a frame the page around it could hide or cover the whole frame: ask the browser.
     if (inFrame && (!target || !guard || !(await guard.frameVisible(target)))) {
-      toast(T('এই ফর্মটা অন্য সাইটের ফ্রেমে, আর সেটা পুরোপুরি দেখা যাচ্ছে কিনা বোঝা যায়নি — তাই SecureVault এখানে কিছু বসায়নি।'), 5000);
+      toast(T('এই ফর্মটা অন্য সাইটের ফ্রেমে, আর সেটা পুরোপুরি দেখা যাচ্ছে কিনা বোঝা যায়নি — তাই Keyhaven এখানে কিছু বসায়নি।'), 5000);
       return;
     }
     if (kind === 'passkey') {
@@ -423,7 +423,7 @@
   async function suggest(field) {
     closeDropdown();
     const res = await send('cs:generate', rulesOf(field));
-    if (res.ok && fillNewPassword(field, res.password)) toast(T('পাসওয়ার্ড বসানো হয়েছে। সাইন-আপ শেষ হলে SecureVault সেভ করার প্রস্তাব দেবে।'), 4500);
+    if (res.ok && fillNewPassword(field, res.password)) toast(T('পাসওয়ার্ড বসানো হয়েছে। সাইন-আপ শেষ হলে Keyhaven সেভ করার প্রস্তাব দেবে।'), 4500);
   }
 
   document.addEventListener('focusin', (e) => {
@@ -439,7 +439,7 @@
   document.addEventListener('mousedown', (e) => {
     if (!dropdown) return;
     const path = e.composedPath();
-    if (!path.includes(anchor) && !path.some((n) => n?.tagName === 'SECUREVAULT-UI')) closeDropdown();
+    if (!path.includes(anchor) && !path.some((n) => n?.tagName === 'KEYHAVEN-UI')) closeDropdown();
   }, true);
 
   document.addEventListener('keydown', (e) => {
@@ -477,7 +477,7 @@
       (r.rules || r.maxLength || r.minLength ? send('cs:generate', r) : Promise.resolve({ ok: true, password: msg.password })).then((res) => {
         const pw = res.ok ? res.password : msg.password;
         const ok = t && isPassword(t) ? fillNewPassword(t, pw) : t ? (setValue(t, pw), true) : fillNewPassword(null, pw);
-        if (ok) toast(T('পাসওয়ার্ড বসানো হয়েছে। সাইন-আপ শেষ হলে SecureVault সেভ করার প্রস্তাব দেবে।'), 4500);
+        if (ok) toast(T('পাসওয়ার্ড বসানো হয়েছে। সাইন-আপ শেষ হলে Keyhaven সেভ করার প্রস্তাব দেবে।'), 4500);
         sendResponse({ ok });
       });
       return true;
@@ -506,7 +506,7 @@
     const msg = lang === 'en'
       ? [el('b', {}, location.hostname), ' looks like ', el('b', {}, saved), ', where you have a saved password — but it is a different site. Check the address carefully before typing a password.']
       : [el('b', {}, location.hostname), ' দেখতে ', el('b', {}, saved), '-এর মতো (যেখানে আপনার পাসওয়ার্ড সেভ করা আছে), কিন্তু এটা আলাদা সাইট। পাসওয়ার্ড দেওয়ার আগে ঠিকানাটা ভালো করে দেখে নিন।'];
-    const bar = el('div', { class: 'box', role: 'alertdialog', 'aria-label': 'SecureVault', style: 'top:12px;right:12px;width:340px;' },
+    const bar = el('div', { class: 'box', role: 'alertdialog', 'aria-label': 'Keyhaven', style: 'top:12px;right:12px;width:340px;' },
       header(`⚠ ${T('সাবধান — নকল সাইট হতে পারে')}`, () => bar.remove(), 'head warn'),
       el('div', { class: 'msg' }, ...msg),
       el('div', { class: 'row' },
@@ -593,19 +593,19 @@
     let actions;
     if (info.locked) {
       msg = en
-        ? `To save ${who} password in SecureVault, click the SecureVault icon in the toolbar and unlock — the save button is there.`
-        : `${who} পাসওয়ার্ড SecureVault-এ সেভ করতে চাইলে toolbar-এ SecureVault আইকন চেপে unlock করুন — সেখানেই সেভ করার বাটন পাবেন।`;
+        ? `To save ${who} password in Keyhaven, click the Keyhaven icon in the toolbar and unlock — the save button is there.`
+        : `${who} পাসওয়ার্ড Keyhaven-এ সেভ করতে চাইলে toolbar-এ Keyhaven আইকন চেপে unlock করুন — সেখানেই সেভ করার বাটন পাবেন।`;
       actions = [el('button', { class: 'btn', onclick: () => { send('cs:dismiss'); closeSaveBar(); } }, T('দরকার নেই')),
         el('button', { class: 'btn primary', onclick: closeSaveBar }, T('ঠিক আছে'))];
     } else {
       if (en) {
         msg = info.mode === 'update'
-          ? `The password for ${who} on ${info.site} changed. Update it in SecureVault?`
-          : `Save the password for ${who} on ${info.site} in SecureVault?`;
+          ? `The password for ${who} on ${info.site} changed. Update it in Keyhaven?`
+          : `Save the password for ${who} on ${info.site} in Keyhaven?`;
       } else {
         msg = info.mode === 'update'
-          ? `${info.site}-এ ${who} পাসওয়ার্ড বদলেছে। SecureVault-এ আপডেট করবেন?`
-          : `${info.site}-এর ${who} পাসওয়ার্ড SecureVault-এ সেভ করবেন?`;
+          ? `${info.site}-এ ${who} পাসওয়ার্ড বদলেছে। Keyhaven-এ আপডেট করবেন?`
+          : `${info.site}-এর ${who} পাসওয়ার্ড Keyhaven-এ সেভ করবেন?`;
       }
       actions = [
         el('button', { class: 'btn primary', onclick: guarded(async () => {
@@ -616,8 +616,8 @@
         el('button', { class: 'btn', onclick: () => { send('cs:dismiss'); closeSaveBar(); } }, T('এখন না')),
       ];
     }
-    saveBar = el('div', { class: 'box', role: 'dialog', 'aria-label': 'SecureVault', style: 'top:12px;right:12px;width:320px;' },
-      header('SecureVault', () => { send('cs:dismiss'); closeSaveBar(); }),
+    saveBar = el('div', { class: 'box', role: 'dialog', 'aria-label': 'Keyhaven', style: 'top:12px;right:12px;width:320px;' },
+      header('Keyhaven', () => { send('cs:dismiss'); closeSaveBar(); }),
       el('div', { class: 'msg' }, msg), el('div', { class: 'row' }, ...actions));
     shadow().append(saveBar);
     shownAt = performance.now();

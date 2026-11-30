@@ -141,7 +141,7 @@ export async function lock({ full = false } = {}) {
 
 /**
  * Panic lock: lock completely (PIN / Windows Hello key wiped too), clear the clipboard,
- * and close every SecureVault tab and window (vault page, passkey window).
+ * and close every Keyhaven tab and window (vault page, passkey window).
  */
 export async function panicLock() {
   await lock({ full: true });

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/mahfuz4223/securevault/security/advisories/new
+    url: https://github.com/mahfuz4223/keyhaven/security/advisories/new
     about: Report privately. Please do not open a public issue.

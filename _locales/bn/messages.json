@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "SecureVault — পাসওয়ার্ড তালা"
+    "message": "Keyhaven — পাসওয়ার্ড তালা"
   },
   "extDescription": {
     "message": "Chrome-এর পাসওয়ার্ড সেভিং বন্ধ করে master password দিয়ে লক করা, পুরোপুরি local ও encrypted একটা vault।"
   },
   "cmdOpen": {
-    "message": "SecureVault খুলুন"
+    "message": "Keyhaven খুলুন"
   },
   "cmdFill": {
     "message": "এই সাইটের লগইন বসান"
@@ -18,6 +18,6 @@
     "message": "শক্ত পাসওয়ার্ড বানিয়ে বসান"
   },
   "cmdPanic": {
-    "message": "সব লক করুন, clipboard মুছুন ও SecureVault-এর সব উইন্ডো বন্ধ করুন (প্যানিক লক)"
+    "message": "সব লক করুন, clipboard মুছুন ও Keyhaven-এর সব উইন্ডো বন্ধ করুন (প্যানিক লক)"
   }
 }

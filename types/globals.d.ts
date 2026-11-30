@@ -8,8 +8,8 @@ interface Window {
   showOpenFilePicker?(options?: FilePickerOptions & { multiple?: boolean }): Promise<FileSystemFileHandle[]>;
   showSaveFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle>;
   showDirectoryPicker?(options?: { id?: string; mode?: 'read' | 'readwrite' }): Promise<FileSystemDirectoryHandle>;
-  __secureVaultLoaded?: boolean;
-  __secureVaultPasskeyRelay?: boolean;
+  __keyhavenLoaded?: boolean;
+  __keyhavenPasskeyRelay?: boolean;
 }
 
 interface FileSystemHandle {

@@ -151,7 +151,7 @@ test('local folder: layout on disk', async () => {
   assert.ok(dir.kids.has(FOLDER_SYNC_NAME));
   const bdir = dir.kids.get(FOLDER_BACKUP_DIR);
   assert.equal(bdir.kind, 'directory');
-  assert.deepEqual([...bdir.kids.keys()], ['backup-2026-11-29.svault']);
+  assert.deepEqual([...bdir.kids.keys()], ['backup-2026-11-29.khvault']);
 });
 
 test('local folder: unrelated files are never listed or deleted', async () => {
@@ -161,7 +161,7 @@ test('local folder: unrelated files are never listed or deleted', async () => {
   for (let i = 0; i < 60; i++) await a.writeBackup({ i }, new Date(Date.UTC(2026, 0, 1) + i * DAY));
   assert.ok(bdir.kids.has('my notes.txt'));
   assert.ok((await a.listBackups()).every((f) => f.name.startsWith('backup-')));
-  await assert.rejects(a.readBackup('../vault.svault'), { code: 'CLOUD_NOT_FOUND' });
+  await assert.rejects(a.readBackup('../vault.khvault'), { code: 'CLOUD_NOT_FOUND' });
 });
 
 test('local folder: a broken sync file and file-system errors get clear codes', async () => {
@@ -177,7 +177,7 @@ test('local folder: a broken sync file and file-system errors get clear codes', 
 });
 
 test('older linked sync file: sync works, dated backups do not', async () => {
-  const handle = fakeFile('securevault-sync.svault');
+  const handle = fakeFile('keyhaven-sync.khvault');
   const p = folderProviderFor(handle);
   assert.equal(p.kind, 'file');
   assert.equal(p.canBackup, false);
@@ -187,7 +187,7 @@ test('older linked sync file: sync works, dated backups do not', async () => {
   await assert.rejects(p.writeBackup({}), { code: 'FOLDER_NO_BACKUPS' });
   assert.deepEqual(await p.listBackups(), []);
   assert.equal(folderProviderFor(fakeDir()).kind, 'folder');
-  assert.equal(createFileProvider(handle).name, 'securevault-sync.svault');
+  assert.equal(createFileProvider(handle).name, 'keyhaven-sync.khvault');
 });
 
 // ---- syncWith: conflict retry ----

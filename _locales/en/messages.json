@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "SecureVault — Password Lock"
+    "message": "Keyhaven — Password Lock"
   },
   "extDescription": {
     "message": "Turns off Chrome's password saving and gives you a local, encrypted vault locked by a master password."
   },
   "cmdOpen": {
-    "message": "Open SecureVault"
+    "message": "Open Keyhaven"
   },
   "cmdFill": {
     "message": "Fill the login for this site"
@@ -18,6 +18,6 @@
     "message": "Generate and fill a strong password"
   },
   "cmdPanic": {
-    "message": "Lock everything, clear the clipboard and close all SecureVault windows (panic lock)"
+    "message": "Lock everything, clear the clipboard and close all Keyhaven windows (panic lock)"
   }
 }

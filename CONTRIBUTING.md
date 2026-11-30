@@ -1,13 +1,13 @@
-# Contributing to SecureVault
+# Contributing to Keyhaven
 
-Thanks for helping. SecureVault is a password manager, so every change is reviewed with security first.
+Thanks for helping. Keyhaven is a password manager, so every change is reviewed with security first.
 
 > বাংলায় প্রশ্ন বা PR লিখলেও চলবে। Bangla or English are both fine for issues and pull requests.
 
 ## Security bugs
 
 **Do not open a public issue for a security problem.** Report it privately through
-[Security → Report a vulnerability](https://github.com/mahfuz4223/securevault/security/advisories/new).
+[Security → Report a vulnerability](https://github.com/mahfuz4223/keyhaven/security/advisories/new).
 See [SECURITY.md](SECURITY.md) for the security model and what counts as in scope.
 
 ## Setting up
@@ -15,15 +15,15 @@ See [SECURITY.md](SECURITY.md) for the security model and what counts as in scop
 You need Node.js 22 or newer and Chrome.
 
 ```sh
-git clone https://github.com/mahfuz4223/securevault.git
-cd securevault
+git clone https://github.com/mahfuz4223/keyhaven.git
+cd keyhaven
 npm ci
 ```
 
 `npm ci` installs only dev tools (ESLint, TypeScript, Puppeteer). Nothing from `node_modules` ships in the extension.
 
 To run the extension: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the
-repository folder. After a code change, press the ↻ (reload) button on the SecureVault card.
+repository folder. After a code change, press the ↻ (reload) button on the Keyhaven card.
 
 ## Before you open a pull request
 

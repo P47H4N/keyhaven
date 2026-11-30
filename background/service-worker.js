@@ -1,4 +1,4 @@
-// SecureVault service worker: the only place that holds the vault key and does crypto.
+// Keyhaven service worker: the only place that holds the vault key and does crypto.
 // Popup, vault page and content scripts talk to it through chrome.runtime messages.
 // Entry point: imports the modules below and registers every event listener synchronously,
 // as MV3 requires. Modules: core (session, storage, queue), otp, webauthn, health (security check),
@@ -60,9 +60,9 @@ chrome.commands?.onCommand.addListener((command, tab) => {
 chrome.contextMenus?.onClicked.addListener((info, tab) => {
   serial(async () => {
     if (info.frameId) return; // the content script runs in the top frame only
-    if (info.menuItemId === 'sv-fill') await fillActive(tab, 'login');
-    if (info.menuItemId === 'sv-totp') await fillActive(tab, 'otp');
-    if (info.menuItemId === 'sv-generate') await toTab(tab.id, { type: 'sv:generate', password: generatePassword({ length: 20 }) });
+    if (info.menuItemId === 'kh-fill') await fillActive(tab, 'login');
+    if (info.menuItemId === 'kh-totp') await fillActive(tab, 'otp');
+    if (info.menuItemId === 'kh-generate') await toTab(tab.id, { type: 'sv:generate', password: generatePassword({ length: 20 }) });
   }).catch(() => {});
 });
 
@@ -94,7 +94,7 @@ chrome.notifications?.onClicked.addListener((id) => { if (id === NUDGE_NOTIFICAT
 chrome.notifications?.onButtonClicked.addListener((id) => { if (id === NUDGE_NOTIFICATION) openSecurityCheck(); });
 
 chrome.windows?.onRemoved.addListener((windowId) => {
-  // The user closed SecureVault's passkey window without choosing.
+  // The user closed Keyhaven's passkey window without choosing.
   for (const r of pkRequests.values()) if (r.windowId === windowId) r.finish({ error: 'NotAllowedError' });
 });
 

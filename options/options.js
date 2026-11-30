@@ -159,7 +159,7 @@ function setStep(n) {
 
 function chromeStatusMessage(cs) {
   return cs.enabled === false
-    ? t('✓ Chrome-এর নিজের পাসওয়ার্ড সেভিং বন্ধ করা হয়েছে। এখন থেকে নতুন পাসওয়ার্ড SecureVault-এ সেভ হবে।')
+    ? t('✓ Chrome-এর নিজের পাসওয়ার্ড সেভিং বন্ধ করা হয়েছে। এখন থেকে নতুন পাসওয়ার্ড Keyhaven-এ সেভ হবে।')
     : t('Chrome-এর পাসওয়ার্ড সেভিং বন্ধ করা যায়নি (হয়তো অফিসের policy আটকাচ্ছে)। সেটিংস পেজে বিস্তারিত দেখুন।');
 }
 
@@ -202,7 +202,7 @@ $('#setupFromSync').addEventListener('click', async () => {
     const [handle] = await window.showOpenFilePicker({ types: SYNC_TYPES, multiple: false });
     if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') throw Object.assign(new Error(), { code: 'SYNC_PERMISSION' });
     const file = await readSyncFile(handle);
-    const password = await askPassword(t('Sync ফাইলের vault খুলুন'), t('অন্য কম্পিউটারে যে master password দিয়ে SecureVault খোলেন, সেটা দিন।'));
+    const password = await askPassword(t('Sync ফাইলের vault খুলুন'), t('অন্য কম্পিউটারে যে master password দিয়ে Keyhaven খোলেন, সেটা দিন।'));
     if (password == null) return;
     const r = await send('setupFromSync', { file, password });
     await idbSet('syncHandle', handle);
@@ -495,7 +495,7 @@ function renderEntries() {
       h('p', {}, h('b', {}, t('এখনো কোনো passkey সেভ করা নেই'))),
       h('p', { class: 'muted', style: 'max-width:52ch;margin:0 auto 10px' }, settings.passkeys === false
         ? t('Passkey বন্ধ করা আছে। সেটিংসে “Passkey সেভ ও ব্যবহার” চালু করুন।')
-        : t('কোনো সাইটের অ্যাকাউন্ট সেটিংসে “Passkey যোগ করুন” (Add a passkey) চাপুন। SecureVault-এর উইন্ডো খুলবে, “সেভ করুন” চাপলেই passkey এখানে চলে আসবে। পরে সেই সাইটে “Sign in with a passkey” চাপলে SecureVault দিয়ে ঢুকতে পারবেন।')),
+        : t('কোনো সাইটের অ্যাকাউন্ট সেটিংসে “Passkey যোগ করুন” (Add a passkey) চাপুন। Keyhaven-এর উইন্ডো খুলবে, “সেভ করুন” চাপলেই passkey এখানে চলে আসবে। পরে সেই সাইটে “Sign in with a passkey” চাপলে Keyhaven দিয়ে ঢুকতে পারবেন।')),
       settings.passkeys === false ? h('div', { class: 'row', style: 'justify-content:center' },
         h('button', { class: 'primary', onclick: () => navigate('settings') }, icon('settings'), t('সেটিংসে যান'))) : '');
   } else if (!rows.length) {
@@ -1075,8 +1075,8 @@ $('#helloSetup').addEventListener('click', async () => {
     const cred = await navigator.credentials.create({
       publicKey: {
         challenge: fromB64(challenge),
-        rp: { name: 'SecureVault' },
-        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'SecureVault', displayName: 'SecureVault' },
+        rp: { name: 'Keyhaven' },
+        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'Keyhaven', displayName: 'Keyhaven' },
         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
         authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
         attestation: 'none',

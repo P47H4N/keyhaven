@@ -38,7 +38,7 @@ test('2 of 3 emergency codes open the vault; one code does not', async () => {
   const { emergency, codes } = await createEmergency(dataKeyRaw, { threshold: 2, total: 3 });
   const rec = { ...record, emergency };
   assert.equal(codes.length, 3);
-  assert.ok(codes.every((c) => /^SVE-[A-Z2-7-]+$/.test(c)));
+  assert.ok(codes.every((c) => /^KHE-[A-Z2-7-]+$/.test(c)));
   assert.ok(!JSON.stringify(rec.emergency).includes(codes[0].slice(4, 20))); // codes are not stored
 
   const raw = await unlockWithCodes(rec, [codes[2], codes[0]]);
@@ -49,7 +49,7 @@ test('2 of 3 emergency codes open the vault; one code does not', async () => {
 });
 
 test('codes survive spaces and lower case, and typos are caught', () => {
-  const c = 'SVE-' + 'A'.repeat(68);
+  const c = 'KHE-' + 'A'.repeat(68);
   assert.throws(() => decodeShare(c), /SHARE_TYPO|SHARE_FORMAT/);
   assert.throws(() => decodeShare('hello'), /SHARE_FORMAT/);
 });
@@ -73,7 +73,7 @@ test('a shared item opens with its passphrase and carries only what is needed', 
   const pass = newPassphrase();
   assert.equal(pass.split('-').length, 6);
   const text = await packShare(entry, pass, { from: 'Rakib', iterations: 1000 });
-  assert.match(text, /^svshare1:/);
+  assert.match(text, /^khshare1:/);
   assert.ok(!text.includes('Fl1x'));
   const got = await openShare(`Here you go: ${text} (call me for the code)`, pass.toUpperCase().replace(/-/g, ' '));
   assert.equal(got.entry.password, 'Fl1x-pass');
@@ -101,7 +101,7 @@ test('invite codes round-trip and fingerprints match on both sides', async () =>
   assert.equal(got.publicKey, rina.publicKey);
   assert.deepEqual(await fingerprint(got.publicKey), await fingerprint(rina.publicKey));
   assert.equal((await fingerprint(rina.publicKey)).length, 6);
-  await assert.rejects(parseInvite('SVID1:abc'), /INVITE_FORMAT/);
+  await assert.rejects(parseInvite('KHID1:abc'), /INVITE_FORMAT/);
 });
 
 test('members can open the family key; others cannot', async () => {

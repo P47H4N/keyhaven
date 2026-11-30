@@ -55,8 +55,8 @@ export async function verifyAssertion(hello, challengeB64, a) {
 
 // ---------- passkeys (WebAuthn) ----------
 // A site's navigator.credentials.create()/get() reaches here from content/passkey-page.js.
-// The user decides in SecureVault's own popup window (passkey/passkey.html), which a page
-// cannot cover or click for them. Whatever SecureVault does not handle goes back to the
+// The user decides in Keyhaven's own popup window (passkey/passkey.html), which a page
+// cannot cover or click for them. Whatever Keyhaven does not handle goes back to the
 // browser's own passkey dialog ({ fallback: true }).
 
 export const PK_TIMEOUT_DEFAULT = 5 * 60 * 1000;
@@ -74,7 +74,7 @@ export function passkeysFor(entries, rpId, allow = null) {
 }
 
 // While locked the vault cannot be read, so a salted hash of each site that has a passkey
-// lets a sign-in request know whether to offer SecureVault at all.
+// lets a sign-in request know whether to offer Keyhaven at all.
 export async function pkSiteHash(salt, rpId) {
   return toB64(await sha256(new TextEncoder().encode(`${salt}|${rpId}`))).slice(0, 24);
 }
@@ -144,7 +144,7 @@ export async function passkeyRequest({ reqId, kind, options }, sender) {
     if (!has) return { fallback: true };
     // Conditional mediation: the site asks for passkeys to be offered in its login field's
     // autofill list. No window: the request waits until the user picks a passkey in
-    // SecureVault's list under the field (cs:passkeyUse), or goes back to the browser.
+    // Keyhaven's list under the field (cs:passkeyUse), or goes back to the browser.
     req.conditional = o.mediation === 'conditional';
   }
 

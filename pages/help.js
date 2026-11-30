@@ -22,7 +22,7 @@ const say = (text) => { $('#logStatus').textContent = text; };
 
 $('#copyLog').addEventListener('click', async () => {
   const list = await readErrorLog();
-  const text = `SecureVault ${chrome.runtime.getManifest().version} / ${browserName()}\n${formatErrorLog(list)}`;
+  const text = `Keyhaven ${chrome.runtime.getManifest().version} / ${browserName()}\n${formatErrorLog(list)}`;
   await navigator.clipboard.writeText(text);
   say(t('{n}টা সারি কপি হয়েছে।', { n: list.length }));
 });

@@ -5,7 +5,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>SecureVault – autofill attack tests</title>
+  <title>Keyhaven – autofill attack tests</title>
   <style>
     body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #1c2033; }
     h1 { font-size: 22px; margin: 0 0 4px; }
@@ -58,7 +58,7 @@
       }
 
       // Our own dropdown host: a page fading <html> must make clicks on it not count.
-      const host = document.createElement('securevault-ui');
+      const host = document.createElement('keyhaven-ui');
       host.style.cssText = 'position:fixed;top:0;left:0;width:40px;height:40px;z-index:2147483647;display:block';
       document.documentElement.append(host);
       const fake = { isTrusted: true, detail: 1, clientX: 10, clientY: 10 };

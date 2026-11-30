@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "short_name": "SecureVault",
+  "short_name": "Keyhaven",
   "description": "__MSG_extDescription__",
   "version": "0.9.0",
   "default_locale": "bn",
@@ -13,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "SecureVault",
+    "default_title": "Keyhaven",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -119,7 +119,7 @@ test('a suggested password keeps the field\'s passwordrules and maxlength', asyn
 test('passkeys are offered in the login field\'s list when the site asks for them (conditional mediation)', async () => {
   const PK_SITE = 'https://passkey.example.test/';
   const ext = await extPage('options/options.html');
-  // A passkey for the site, made the way SecureVault's passkey window makes one.
+  // A passkey for the site, made the way Keyhaven's passkey window makes one.
   const passkey = await ext.evaluate(async () => {
     const { createPasskey } = await import('/lib/passkey.js');
     const { passkey: p } = await createPasskey({
@@ -140,7 +140,7 @@ test('passkeys are offered in the login field\'s list when the site asks for the
         .catch((e) => { window.result = { error: e.name }; });
     </script></body></html>`;
   const page = await sitePage(`${PK_SITE}login`, html);
-  await sleep(800); // the page's conditional request reaches SecureVault
+  await sleep(800); // the page's conditional request reaches Keyhaven
   await page.click('#user');
   const items = await waitForShadowButtons(page, 'item', 6000);
   assert.ok(items.length >= 1, 'the passkey is offered');

@@ -105,14 +105,14 @@ test('Help and What\'s new pages render, and nothing logged an unexpected error'
 });
 
 // Login-page shapes seen in the wild (tests/e2e/fixtures). Each file says what must happen in
-// <meta name="sv-expect">: fill (username + password), fill-username, fill-password, generate
+// <meta name="kh-expect">: fill (username + password), fill-username, fill-password, generate
 // (sign-up: a new password is offered first and fills both fields) or nofill (clickjacking tricks).
 const FIXTURES = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
 for (const file of readdirSync(FIXTURES).filter((f) => f.endsWith('.html')).sort()) {
   test(`fixture ${file}`, async () => {
     const html = readFileSync(FIXTURES + file, 'utf8');
-    const expect = html.match(/name="sv-expect" content="([\w-]+)"/)[1];
+    const expect = html.match(/name="kh-expect" content="([\w-]+)"/)[1];
     const page = await sitePage(`${SITE}${file}`, html);
     await page.focus('#target');
     const values = () => page.$$eval('input', (l) => l.map((i) => i.value));

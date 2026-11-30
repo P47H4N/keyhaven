@@ -8,7 +8,7 @@ installErrorLog('whatsnew');
 const $ = (s) => document.querySelector(s);
 const version = chrome.runtime.getManifest().version;
 
-$('#title').textContent = t('SecureVault {v}-এ নতুন কী আছে', { v: version });
+$('#title').textContent = t('Keyhaven {v}-এ নতুন কী আছে', { v: version });
 for (const line of notesFor(version, getLang()) || [t('এই সংস্করণে ছোটখাটো উন্নতি ও বাগ ঠিক করা হয়েছে।')]) {
   const li = document.createElement('li');
   li.textContent = line;

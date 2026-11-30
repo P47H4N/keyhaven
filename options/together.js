@@ -10,7 +10,7 @@ let me = null;
 const famState = new Map(); // id → { members, last: { ok, at, message, needsClick } }
 let famBusy = false;
 
-const FAMILY_TYPES = [{ description: 'SecureVault family', accept: { 'application/json': ['.svfamily'] } }];
+const FAMILY_TYPES = [{ description: 'Keyhaven family', accept: { 'application/json': ['.khfamily'] } }];
 const fsSupported = () => typeof window.showSaveFilePicker === 'function' && typeof indexedDB !== 'undefined';
 const handleKey = (id) => `family:${id}`;
 const err = (code) => Object.assign(new Error(code), { code });
@@ -95,13 +95,13 @@ function showCodes(codes, info) {
 
 function printCodes(codes, info, offset = 0) {
   const kit = h('div', { id: 'printKit' }, ...codes.map((code, i) => h('div', { class: 'kit-page' },
-    h('h1', {}, t('SecureVault জরুরি কোড')),
+    h('h1', {}, t('Keyhaven জরুরি কোড')),
     h('p', {}, t('কোড {i} / {n}', { i: offset + i + 1, n: info.total })),
     h('p', { class: 'kit-warn' }, t('এটা কাউকে দেখাবেন না। ভল্টের মালিক বিপদে পড়লে (অসুস্থ, বা master password হারালে) মোট {k}টা কোড একসাথে লাগবে, আর লাগবে তাঁর কম্পিউটার বা ব্যাকআপ ফাইল।', { k: info.threshold })),
     h('p', { class: 'kit-code' }, code),
     h('h2', {}, t('কীভাবে ব্যবহার করবেন')),
     h('ol', {},
-      h('li', {}, t('ভল্টের মালিকের কম্পিউটারে SecureVault-এর লক পেজ খুলুন (অথবা অন্য কম্পিউটারে SecureVault ইনস্টল করে ব্যাকআপ ফাইল দিয়ে শুরু করুন)।')),
+      h('li', {}, t('ভল্টের মালিকের কম্পিউটারে Keyhaven-এর লক পেজ খুলুন (অথবা অন্য কম্পিউটারে Keyhaven ইনস্টল করে ব্যাকআপ ফাইল দিয়ে শুরু করুন)।')),
       h('li', {}, t('“জরুরি কোড দিয়ে খুলুন” চাপুন।')),
       h('li', {}, t('{k} জনের কোড লিখুন, তারপর নতুন master password দিন।', { k: info.threshold }))),
     h('p', {}, `${t('তৈরি')}: ${formatDate(info.createdAt)}`))));
@@ -147,7 +147,7 @@ const codeValues = () => [...document.querySelectorAll('#emCodeInputs input')].m
 function addCodeInput() {
   const n = document.querySelectorAll('#emCodeInputs input').length;
   if (n >= 10) return;
-  const input = h('input', { type: 'text', class: 'mono', spellcheck: 'false', autocapitalize: 'characters', placeholder: 'SVE-XXXX-XXXX-…', 'aria-label': t('কোড {i}', { i: n + 1 }) });
+  const input = h('input', { type: 'text', class: 'mono', spellcheck: 'false', autocapitalize: 'characters', placeholder: 'KHE-XXXX-XXXX-…', 'aria-label': t('কোড {i}', { i: n + 1 }) });
   input.addEventListener('input', checkTypedCodes);
   $('#emCodeInputs').append(input);
 }
@@ -245,7 +245,7 @@ async function familyCard(f) {
       h('span', { class: 'small muted' }, isOwner ? t('আপনি বানিয়েছেন') : t('সদস্য'))),
     handle
       ? h('p', { class: 'small' }, t('ফাইল'), ': ', h('span', { class: 'mono' }, handle.name))
-      : h('p', { class: 'flash warn' }, t('এই কম্পিউটারে ফাইলটা এখনো বাছা হয়নি। শেয়ার করা ফোল্ডার থেকে .svfamily ফাইলটা বাছুন।')),
+      : h('p', { class: 'flash warn' }, t('এই কম্পিউটারে ফাইলটা এখনো বাছা হয়নি। শেয়ার করা ফোল্ডার থেকে .khfamily ফাইলটা বাছুন।')),
     status,
     members.length ? h('div', { class: 'stack', style: 'gap:6px' },
       h('div', { class: 'small muted' }, t('সদস্যরা')),
@@ -326,7 +326,7 @@ async function createFamily() {
   if (!name?.trim()) return;
   try {
     alert(t('এবার একটা শেয়ার করা ফোল্ডারে (যেমন পরিবারের সাথে শেয়ার করা Google Drive ফোল্ডার) ফাইলটা রাখুন।'));
-    const handle = await window.showSaveFilePicker({ suggestedName: `${name.trim()}.svfamily`, types: FAMILY_TYPES });
+    const handle = await window.showSaveFilePicker({ suggestedName: `${name.trim()}.khfamily`, types: FAMILY_TYPES });
     if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') throw err('SYNC_PERMISSION');
     const r = await send('family:create', { name: name.trim() });
     await writeJsonFile(handle, r.file);
@@ -383,7 +383,7 @@ async function changeFamilyFile(f, type, payload) {
 }
 
 async function addFamilyMember(f) {
-  const code = prompt(t('নতুন সদস্যের SecureVault-এর “পরিবার ও শেয়ার” পেজ থেকে তাঁর আমন্ত্রণ কোড (SVID1:…) এখানে পেস্ট করুন।'));
+  const code = prompt(t('নতুন সদস্যের Keyhaven-এর “পরিবার ও শেয়ার” পেজ থেকে তাঁর আমন্ত্রণ কোড (KHID1:…) এখানে পেস্ট করুন।'));
   if (!code?.trim()) return;
   try {
     const p = await send('family:invitePreview', { code });
@@ -439,13 +439,13 @@ export async function shareItem(entryId) {
     try {
       $('#shareMake').disabled = true;
       const r = await send('share:create', { id: entryId, expiresDays: Number($('#shareExpiry').value) });
-      const name = `${(r.title || 'item').replace(/[^\wঀ-৿ -]+/g, '').trim() || 'item'}.svshare`;
+      const name = `${(r.title || 'item').replace(/[^\wঀ-৿ -]+/g, '').trim() || 'item'}.khshare`;
       $('#shareResult').replaceChildren(
         h('p', {}, t('১. এই লেখাটা বা ফাইলটা পাঠান (WhatsApp, ইমেইল, পেনড্রাইভ — যেকোনোভাবে):')),
         h('textarea', { class: 'mono', readonly: 'readonly', rows: 3, style: 'width:100%' }, r.text),
         h('div', { class: 'row wrap' },
           h('button', { type: 'button', onclick: () => { navigator.clipboard.writeText(r.text); toast(t('কপি হয়েছে')); } }, icon('copy'), t('লেখাটা কপি')),
-          h('button', { type: 'button', onclick: () => ctx.downloadJson({ format: 'securevault-share', text: r.text }, name) }, icon('download'), t('ফাইল ডাউনলোড'))),
+          h('button', { type: 'button', onclick: () => ctx.downloadJson({ format: 'keyhaven-share', text: r.text }, name) }, icon('download'), t('ফাইল ডাউনলোড'))),
         h('p', {}, t('২. এই ৬টা শব্দ অন্য পথে জানান (ফোন করে বা আলাদা অ্যাপে) — লেখার সাথে একই জায়গায় নয়:')),
         h('p', { class: 'mono share-pass' }, r.passphrase.split('-').join(' ')),
         h('p', { class: 'small muted' }, r.expiresAt

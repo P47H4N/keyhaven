@@ -3,7 +3,7 @@
 
 # build output
 /dist/
-securevault.zip
+keyhaven.zip
 
 # npm (hash-wasm is vendored into lib/vendor)
 /node_modules/
@@ -12,3 +12,7 @@ securevault.zip
 /PLAN-*.md
 /research/
 /.claude/
+
+# Private research notes — kept on disk, not published
+/reports/
+/research_notes/

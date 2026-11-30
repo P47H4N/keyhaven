@@ -306,7 +306,7 @@ export const pageHandlers = {
     return r;
   },
 
-  // ----- passkeys: SecureVault's passkey window -----
+  // ----- passkeys: Keyhaven's passkey window -----
 
   async 'pk:view'({ key }) {
     const req = pkRequestFor(key);
@@ -611,7 +611,7 @@ export const pageHandlers = {
 
   async importBackup({ backup, password }) {
     const s = await requireSession();
-    if (backup?.format !== 'securevault-backup' || !backup.vault?.password || !backup.vault?.data) throw new VaultError('BACKUP_FORMAT');
+    if (backup?.format !== 'keyhaven-backup' || !backup.vault?.password || !backup.vault?.data) throw new VaultError('BACKUP_FORMAT');
     checkVersion(backup.vault);
     const raw = await unlockWithPassword(backup.vault, String(password ?? ''));
     const { entries: rows } = await readData(backup.vault, await importDataKey(raw));
@@ -903,7 +903,7 @@ export const contentHandlers = {
     return { hasVault, unlocked: !!s, matches, passkeys, lang: settings.language, signupSuggest: settings.signupSuggest };
   },
 
-  /** The user picked a passkey in SecureVault's list under the login field: answer the page's request. */
+  /** The user picked a passkey in Keyhaven's list under the login field: answer the page's request. */
   async 'cs:passkeyUse'({ credentialId }, sender) {
     const s = await requireSession();
     const req = conditionalRequestFor(sender.tab.id);
@@ -951,7 +951,7 @@ export const contentHandlers = {
     return { identity: { fullName, email, phone, company, address1, address2, city, state, postcode, country } };
   },
 
-  /** The page aborted its passkey request (AbortSignal): close SecureVault's window. */
+  /** The page aborted its passkey request (AbortSignal): close Keyhaven's window. */
   async 'cs:passkeyCancel'({ reqId }, sender) {
     for (const r of pkRequests.values()) if (r.tabId === sender.tab.id && r.reqId === reqId) r.finish({ error: 'AbortError' });
     return {};

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureVault</title>
+  <title>Keyhaven</title>
   <link rel="stylesheet" href="../ui/common.css">
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand"><img src="../icons/icon32.png" alt="">SecureVault</div>
+    <div class="brand"><img src="../icons/icon32.png" alt="">Keyhaven</div>
     <div class="row">
       <select id="langPick" aria-label="ভাষা / Language" class="lang-pick">
         <option value="bn">বাংলা</option>
@@ -44,7 +44,7 @@
       <input id="newPw2" type="password" autocomplete="new-password" required>
       <button type="submit" class="primary" id="setupCreate">Vault তৈরি করুন</button>
       <div class="or-line"><span>অথবা</span></div>
-      <p class="small muted">অন্য কম্পিউটারে SecureVault-এ sync চালু করা থাকলে, সেই sync ফাইল (Google Drive / OneDrive ফোল্ডারে) বেছে নিন — একই vault, একই master password।</p>
+      <p class="small muted">অন্য কম্পিউটারে Keyhaven-এ sync চালু করা থাকলে, সেই sync ফাইল (Google Drive / OneDrive ফোল্ডারে) বেছে নিন — একই vault, একই master password।</p>
       <button type="button" id="setupFromSync"><span data-icon="sync"></span>Sync ফাইল থেকে শুরু করুন</button>
     </form>
 
@@ -61,7 +61,7 @@
     <section id="setupStep3" class="card stack" hidden>
       <h1>Vault তৈরি হয়েছে</h1>
       <p id="setupChromeStatus"></p>
-      <p>এখন Chrome বা অন্য password manager-এ আগে থেকে সেভ করা পাসওয়ার্ডগুলো SecureVault-এ নিয়ে আসুন।</p>
+      <p>এখন Chrome বা অন্য password manager-এ আগে থেকে সেভ করা পাসওয়ার্ডগুলো Keyhaven-এ নিয়ে আসুন।</p>
       <div class="row wrap">
         <button id="setupGoImport" class="primary">Import করুন</button>
         <button id="setupSkip">পরে করব</button>
@@ -225,12 +225,12 @@
         <div class="card stack">
           <h3>Encrypted ব্যাকআপ ডাউনলোড</h3>
           <p class="muted">কম্পিউটার নষ্ট হলে বা Chrome মুছে গেলে এই ফাইল দিয়ে সব ফেরত আনতে পারবেন। ফাইলটা আপনার এখনকার master password দিয়েই লক করা থাকে — খোলা অবস্থায় কোনো পাসওয়ার্ড থাকে না। পেনড্রাইভ বা অন্য ড্রাইভে রাখুন।</p>
-          <div><button id="exportBackup" class="primary"><span data-icon="download"></span>ব্যাকআপ ফাইল (.svault) ডাউনলোড</button></div>
+          <div><button id="exportBackup" class="primary"><span data-icon="download"></span>ব্যাকআপ ফাইল (.khvault) ডাউনলোড</button></div>
           <p class="small muted" id="lastBackup"></p>
         </div>
         <div class="card stack">
           <h3>আপনা-আপনি ব্যাকআপ</h3>
-          <p class="muted">নির্দিষ্ট দিন পরপর SecureVault নিজেই একটা encrypted ব্যাকআপ রাখে, vault লক থাকলেও। <span class="mono">Downloads/SecureVault</span> ফোল্ডারে শেষ ৫টা ফাইল থাকে; connect করা Google Drive বা লোকাল ফোল্ডারে শেষ ৩০ দিন + ১২ মাসের ব্যাকআপ থাকে।</p>
+          <p class="muted">নির্দিষ্ট দিন পরপর Keyhaven নিজেই একটা encrypted ব্যাকআপ রাখে, vault লক থাকলেও। <span class="mono">Downloads/Keyhaven</span> ফোল্ডারে শেষ ৫টা ফাইল থাকে; connect করা Google Drive বা লোকাল ফোল্ডারে শেষ ৩০ দিন + ১২ মাসের ব্যাকআপ থাকে।</p>
           <div class="row wrap" style="align-items:center">
             <label for="autoBackupTo" style="margin:0">কোথায়</label>
             <select id="autoBackupTo">
@@ -265,7 +265,7 @@
           <h3>ব্যাকআপ থেকে রিস্টোর</h3>
           <p class="muted">ব্যাকআপের আইটেমগুলো এই ভল্টে যোগ হবে; যেগুলো আগে থেকেই আছে সেগুলো বাদ যাবে। কিছু মুছবে না।</p>
           <label for="backupFile">ব্যাকআপ ফাইল</label>
-          <input id="backupFile" type="file" accept=".svault,application/json">
+          <input id="backupFile" type="file" accept=".khvault,application/json">
           <label for="backupPw">ব্যাকআপ বানানোর সময়ের master password</label>
           <input id="backupPw" type="password" autocomplete="off">
           <div><button type="submit" id="restoreBtn"><span data-icon="upload"></span>রিস্টোর করুন</button></div>
@@ -322,9 +322,9 @@
 
         <form id="shareOpenForm" class="card stack" autocomplete="off">
           <h3>কেউ একটা আইটেম পাঠিয়েছে?</h3>
-          <p class="muted">পাঠানো লেখাটা (svshare1:…) পেস্ট করুন বা .svshare ফাইলটা বাছুন, তারপর আলাদাভাবে পাওয়া ৬টা শব্দ লিখুন।</p>
-          <textarea id="shareText" class="mono" rows="3" spellcheck="false" placeholder="svshare1:…" aria-label="শেয়ার করা লেখা"></textarea>
-          <input id="shareFile" type="file" accept=".svshare,application/json" aria-label="শেয়ার করা ফাইল">
+          <p class="muted">পাঠানো লেখাটা (khshare1:…) পেস্ট করুন বা .khshare ফাইলটা বাছুন, তারপর আলাদাভাবে পাওয়া ৬টা শব্দ লিখুন।</p>
+          <textarea id="shareText" class="mono" rows="3" spellcheck="false" placeholder="khshare1:…" aria-label="শেয়ার করা লেখা"></textarea>
+          <input id="shareFile" type="file" accept=".khshare,application/json" aria-label="শেয়ার করা ফাইল">
           <label for="sharePass">৬টা শব্দ</label>
           <input id="sharePass" type="text" class="mono" spellcheck="false" autocapitalize="off">
           <div><button type="submit" class="primary"><span data-icon="eye"></span>খুলে দেখুন</button></div>
@@ -359,7 +359,7 @@
         <div class="card settings-list">
           <div class="setting">
             <div class="grow"><strong>ভাষা / Language</strong>
-              <p class="muted small">সব পেজ, popup আর ওয়েবসাইটের ভেতরের SecureVault বক্সের ভাষা।</p></div>
+              <p class="muted small">সব পেজ, popup আর ওয়েবসাইটের ভেতরের Keyhaven বক্সের ভাষা।</p></div>
             <select id="langSetting" aria-label="ভাষা / Language">
               <option value="bn">বাংলা</option><option value="en">English</option>
             </select>
@@ -396,7 +396,7 @@
           </div>
           <div class="setting">
             <div class="grow"><strong>Passkey সেভ ও ব্যবহার</strong>
-              <p class="muted small">কোনো সাইট passkey বানাতে বা চাইলে SecureVault-এর নিজের উইন্ডো খুলবে। সেখান থেকে "অন্য ডিভাইস" বাছলে ব্রাউজারের নিজের passkey চলবে। বন্ধ থাকলে সব সময় ব্রাউজারেরটা।</p></div>
+              <p class="muted small">কোনো সাইট passkey বানাতে বা চাইলে Keyhaven-এর নিজের উইন্ডো খুলবে। সেখান থেকে "অন্য ডিভাইস" বাছলে ব্রাউজারের নিজের passkey চলবে। বন্ধ থাকলে সব সময় ব্রাউজারেরটা।</p></div>
             <input type="checkbox" class="switch" id="passkeys">
           </div>
           <div class="setting">
@@ -463,8 +463,8 @@
             <li><span class="kbd">Ctrl+Shift+L</span> — এই সাইটের লগইন বসান (একাধিক থাকলে তালিকা দেখাবে)</li>
             <li><span class="kbd">Alt+Shift+O</span> — এই সাইটের 2FA কোড বসান</li>
             <li><span class="kbd">Alt+Shift+G</span> — শক্ত পাসওয়ার্ড বানিয়ে বসান</li>
-            <li><span class="kbd">Alt+Shift+S</span> — SecureVault popup খুলুন</li>
-            <li>যেকোনো লেখার ঘরে <strong>ডান-ক্লিক</strong> → SecureVault: লগইন / 2FA কোড / শক্ত পাসওয়ার্ড</li>
+            <li><span class="kbd">Alt+Shift+S</span> — Keyhaven popup খুলুন</li>
+            <li>যেকোনো লেখার ঘরে <strong>ডান-ক্লিক</strong> → Keyhaven: লগইন / 2FA কোড / শক্ত পাসওয়ার্ড</li>
           </ul>
           <div><button id="openShortcuts"><span data-icon="external"></span>শর্টকাট বদলান</button></div>
         </div>

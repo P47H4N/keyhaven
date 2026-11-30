@@ -6,10 +6,10 @@ import { createGoogleDrive, SYNC_NAME } from '../lib/cloud/gdrive.js';
 const DAY = 24 * 60 * 60 * 1000;
 
 test('backup names are one per UTC day', () => {
-  assert.equal(backupName(Date.UTC(2026, 10, 29, 23)), 'backup-2026-11-29.svault');
-  assert.equal(backupDay('backup-2026-11-29.svault'), '2026-11-29');
-  assert.equal(backupDay('vault.svault'), null);
-  assert.equal(backupDay('backup-2026-11-29.svault.exe'), null);
+  assert.equal(backupName(Date.UTC(2026, 10, 29, 23)), 'backup-2026-11-29.khvault');
+  assert.equal(backupDay('backup-2026-11-29.khvault'), '2026-11-29');
+  assert.equal(backupDay('vault.khvault'), null);
+  assert.equal(backupDay('backup-2026-11-29.khvault.exe'), null);
 });
 
 test('backupDue: once a day', () => {
@@ -25,7 +25,7 @@ test('rotation keeps 30 days plus one per month for 12 months', () => {
     const d = new Date(Date.UTC(2026, 10, 29) - i * DAY);
     files.push({ id: `f${i}`, name: backupName(d) });
   }
-  files.push({ id: 'sync', name: 'vault.svault' });
+  files.push({ id: 'sync', name: 'vault.khvault' });
   const del = new Set(backupsToDelete(files).map((f) => f.id));
   assert.equal(del.has('sync'), false, 'never touches the sync file');
   const kept = files.filter((f) => !del.has(f.id) && f.id !== 'sync');
@@ -38,8 +38,8 @@ test('rotation keeps 30 days plus one per month for 12 months', () => {
 
 test('rotation deletes a duplicate for the same day', () => {
   const del = backupsToDelete([
-    { id: 'a', name: 'backup-2026-11-29.svault' },
-    { id: 'b', name: 'backup-2026-11-29.svault' },
+    { id: 'a', name: 'backup-2026-11-29.khvault' },
+    { id: 'b', name: 'backup-2026-11-29.khvault' },
   ]);
   assert.equal(del.length, 1);
 });

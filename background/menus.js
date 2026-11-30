@@ -7,8 +7,8 @@ import { codesForPage, fillCodeFor } from './otp.js';
 // ---------- keyboard shortcut and right-click menu ----------
 
 export const MENU_TEXT = {
-  bn: { fill: 'SecureVault: লগইন বসান', generate: 'SecureVault: শক্ত পাসওয়ার্ড বানান ও বসান', totp: 'SecureVault: 2FA কোড বসান', none: 'এই সাইটের কোনো লগইন SecureVault-এ নেই।', locked: 'SecureVault লক আছে। Toolbar-এর আইকন চেপে unlock করুন।', nototp: 'এই সাইটের কোনো 2FA কোড সেভ করা নেই।' },
-  en: { fill: 'SecureVault: Fill login', generate: 'SecureVault: Generate a strong password', totp: 'SecureVault: Fill 2FA code', none: 'No SecureVault login saved for this site.', locked: 'SecureVault is locked. Click the toolbar icon to unlock.', nototp: 'No 2FA code saved for this site.' },
+  bn: { fill: 'Keyhaven: লগইন বসান', generate: 'Keyhaven: শক্ত পাসওয়ার্ড বানান ও বসান', totp: 'Keyhaven: 2FA কোড বসান', none: 'এই সাইটের কোনো লগইন Keyhaven-এ নেই।', locked: 'Keyhaven লক আছে। Toolbar-এর আইকন চেপে unlock করুন।', nototp: 'এই সাইটের কোনো 2FA কোড সেভ করা নেই।' },
+  en: { fill: 'Keyhaven: Fill login', generate: 'Keyhaven: Generate a strong password', totp: 'Keyhaven: Fill 2FA code', none: 'No Keyhaven login saved for this site.', locked: 'Keyhaven is locked. Click the toolbar icon to unlock.', nototp: 'No 2FA code saved for this site.' },
 };
 
 export async function menuText() {
@@ -20,9 +20,9 @@ export async function setupMenus() {
   const t = await menuText();
   await new Promise((r) => chrome.contextMenus.removeAll(r));
   const add = (id, title) => chrome.contextMenus.create({ id, title, contexts: ['editable'], documentUrlPatterns: ['https://*/*'] }, () => void chrome.runtime.lastError);
-  add('sv-fill', t.fill);
-  add('sv-totp', t.totp);
-  add('sv-generate', t.generate);
+  add('kh-fill', t.fill);
+  add('kh-totp', t.totp);
+  add('kh-generate', t.generate);
 }
 
 export async function notifyTab(tabId, text) {

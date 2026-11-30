@@ -1,4 +1,4 @@
-// SecureVault clickjacking guard (classic script, loaded before content.js in the same world).
+// Keyhaven clickjacking guard (classic script, loaded before content.js in the same world).
 // Answers two questions before anything is filled:
 //   1. Is this field really visible to the user?  (not hidden through a parent's opacity,
 //      visibility, clip-path, a zero-size box, or pushed off-screen)
@@ -81,7 +81,7 @@
   }
 
   /**
-   * Was this click on our own UI genuine? `host` is our <securevault-ui> element,
+   * Was this click on our own UI genuine? `host` is our <keyhaven-ui> element,
    * `shownAt` the time the dropdown appeared.
    */
   function genuineClick(e, host, shownAt, now = performance.now()) {

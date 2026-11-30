@@ -27,7 +27,7 @@ test('a record without a version counts as v1', () => {
   assert.equal(checkVersion(rest), 1);
 });
 
-test('a vault from a newer SecureVault is refused, never rewritten', () => {
+test('a vault from a newer Keyhaven is refused, never rewritten', () => {
   assert.throws(() => checkVersion({ version: VAULT_VERSION + 1 }), /VAULT_TOO_NEW/);
   assert.throws(() => migrateRecord({ version: VAULT_VERSION + 1 }), /VAULT_TOO_NEW/);
 });
