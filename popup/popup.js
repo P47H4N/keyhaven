@@ -797,7 +797,7 @@ function moreView() {
     await send('setSettings', { language: ev.target.value });
     setLang(ev.target.value);
     location.reload();
-  }) }, h('option', { value: 'bn' }, 'বাংলা'), h('option', { value: 'en' }, 'English'));
+  }) }, h('option', { value: 'en' }, 'English'), h('option', { value: 'bn' }, 'বাংলা'));
   lang.value = getLang();
 
   // Health score loads after the view is on screen, so the tab opens instantly.

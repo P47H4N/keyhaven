@@ -26,6 +26,7 @@
     runtime: {
       id: ID,
       getURL: (p) => `${location.origin}/${p}`,
+      getManifest: () => ({ version: params.get('v') || '0.10.0', name: 'Keyhaven' }),
       onMessage: { addListener(fn) { handler = fn; } },
       onInstalled: noopEvent,
       sendMessage(msg) {

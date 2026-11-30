@@ -16,3 +16,13 @@
 .meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
 .meta dt { color: var(--muted); }
 .meta dd { margin: 0; font-family: var(--mono); }
+
+/* What's new: one card per release. */
+.releases { display: grid; gap: 12px; }
+.release h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.release h2 time { font-weight: 400; }
+.older summary { cursor: pointer; font-weight: 600; }
+.older summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.older[open] summary { margin-bottom: 12px; }
+.older .release { padding: 0; border: 0; background: none; box-shadow: none; }
+#from { margin: 6px 0 0; }

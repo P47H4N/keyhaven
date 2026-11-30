@@ -15,7 +15,7 @@
 
   // ---------- language ----------
 
-  let lang = 'bn';
+  let lang = 'en';
   const EN = {
     'বন্ধ করুন': 'Close',
     'Vault লক আছে। Toolbar-এ Keyhaven আইকন চেপে unlock করুন, তারপর এখানে আবার ক্লিক করুন।': 'The vault is locked. Click the Keyhaven icon in the toolbar to unlock, then click here again.',

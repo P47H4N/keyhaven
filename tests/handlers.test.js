@@ -133,7 +133,7 @@ test('settings: weekly nudge schedules an alarm and notifies from saved counts',
   assert.ok(counts.weak >= 1);
   await lock({ full: true }); // works while locked: only the saved numbers are read
   assert.equal(await runNudge(), true);
-  assert.match(notifications.at(-1).message, /দুর্বল/);
+  assert.match(notifications.at(-1).message, /weak/); // English is the default
   assert.equal(await runNudge(), false); // not again within a week
   await page('setSettings', { weeklyNudge: false });
   assert.equal(await chrome.alarms.get('nudge'), undefined);

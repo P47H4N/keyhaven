@@ -18,6 +18,7 @@ test('a nudge in Bangla and English, only when something needs fixing', () => {
   const en = nudgeMessage(counts, { lang: 'en', now: NOW });
   assert.equal(en.message, '2 leaked, 5 weak passwords. Fixing them takes a few minutes.');
   assert.equal(en.button, 'Fix now');
+  assert.equal(nudgeMessage({ at: NOW, weak: 1 }, { now: NOW }).message, '1 weak password. Fixing it takes a minute.'); // English by default, singular
   assert.equal(nudgeMessage({ at: NOW, leaked: 0, weak: 0, reused: 0, old: 0 }, { now: NOW }), null);
 });
 

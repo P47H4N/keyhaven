@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS = {
   autoLockMinutes: 5,
   showUsernames: false,
   clipboardSeconds: 30,
-  language: 'bn',
+  language: 'en',
   phishWarnings: true,
   signupSuggest: true,
   oldPasswordDays: 365,

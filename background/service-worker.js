@@ -108,7 +108,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   }
   if (reason === 'update' && shouldShowWhatsNew(previousVersion, chrome.runtime.getManifest().version)
       && (await getSettings()).whatsNew !== false && (await localGet('vault'))) {
-    chrome.tabs.create({ url: chrome.runtime.getURL('pages/whatsnew.html') });
+    chrome.tabs.create({ url: chrome.runtime.getURL(`pages/whatsnew.html?from=${encodeURIComponent(previousVersion)}`) });
   }
 });
 chrome.runtime.onStartup?.addListener(() => { setupMenus(); scheduleAutoBackup(); scheduleCloud(); scheduleNudge(); });

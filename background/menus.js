@@ -12,7 +12,7 @@ export const MENU_TEXT = {
 };
 
 export async function menuText() {
-  return MENU_TEXT[(await getSettings()).language] || MENU_TEXT.bn;
+  return MENU_TEXT[(await getSettings()).language] || MENU_TEXT.en;
 }
 
 export async function setupMenus() {

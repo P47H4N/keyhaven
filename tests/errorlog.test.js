@@ -50,7 +50,7 @@ test('logError keeps only the newest entries and reads ErrorEvent / rejection sh
   assert.deepEqual(await readErrorLog(store), []);
 });
 
-import { shouldShowWhatsNew, notesFor } from '../lib/whatsnew.js';
+import { shouldShowWhatsNew, notesFor, releasesFor, compareVersions } from '../lib/whatsnew.js';
 
 test("What's new shows only for a new minor version that has notes", () => {
   assert.equal(shouldShowWhatsNew('0.7.0', '0.8.0'), true);
@@ -60,4 +60,24 @@ test("What's new shows only for a new minor version that has notes", () => {
   assert.equal(shouldShowWhatsNew(undefined, '0.8.0'), false);
   assert.ok(notesFor('0.8.3', 'en').length > 0);
   assert.equal(notesFor('9.9.0'), null);
+});
+
+test("What's new lists every release since the previous version, newest first", () => {
+  assert.ok(compareVersions('0.10.0', '0.9.0') > 0);
+  assert.equal(compareVersions('0.8', '0.8.0'), 0);
+  assert.equal(shouldShowWhatsNew('0.9.0', '0.10.0'), true);
+
+  const skipped = releasesFor('0.10.0', '0.8.0', 'en');
+  assert.deepEqual(skipped.fresh.map((r) => r.version), ['0.10', '0.9']);
+  assert.deepEqual(skipped.older.map((r) => r.version), ['0.8']);
+  assert.ok(skipped.fresh[0].notes.length > 0 && skipped.fresh[0].date);
+
+  const byHand = releasesFor('0.10.2', null);
+  assert.deepEqual(byHand.fresh.map((r) => r.version), ['0.10']);
+  assert.deepEqual(byHand.older.map((r) => r.version), ['0.9', '0.8']);
+
+  // Never shows notes newer than the installed version.
+  assert.deepEqual(releasesFor('0.9.0', '0.8.0').fresh.map((r) => r.version), ['0.9']);
+  // Unknown version: nothing fresh (the page falls back to a generic line).
+  assert.deepEqual(releasesFor('2.0.0', '0.10.0').fresh, []);
 });

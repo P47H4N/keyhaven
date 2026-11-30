@@ -6,6 +6,13 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 
 ## [Unreleased]
 
+### Changed
+- "What's new" lists every release since the version you updated from (each with its date), with older releases folded underneath. Opened by hand it shows the installed release. Notes for 0.10 (the Keyhaven rename) added.
+- English is now the default language for new installs (pages, popup, right-click menu, in-page prompts, notifications and the store listing). Bengali is one click away in the language picker, and anyone who already picked a language keeps it. English is listed first in the pickers.
+
+### Fixed
+- The weekly nudge says "1 weak password" instead of "1 weak passwords".
+
 ## [0.10.0] - 2026-11-30
 
 ### Changed

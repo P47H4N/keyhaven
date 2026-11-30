@@ -99,7 +99,7 @@ test('Help and What\'s new pages render, and nothing logged an unexpected error'
   assert.deepEqual(log, [], `error log: ${JSON.stringify(log)}`);
 
   const news = await extPage('pages/whatsnew.html');
-  assert.ok((await news.$$('#notes li')).length >= 1);
+  assert.ok((await news.$$('#releases li')).length >= 1);
   await Promise.all([help.close(), news.close()]);
   assert.deepEqual(pageErrors, []);
 });
