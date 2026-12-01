@@ -4,19 +4,24 @@
 
 # Keyhaven
 
-**A local-first, encrypted password manager for Chrome, Edge and Firefox.**
+### 🔐 The password manager that never phones home.
+
+**Free, open-source password manager + 2FA authenticator + passkeys for Chrome, Edge and Firefox.**
 No account. No server. No analytics. Your vault never leaves your computer unless you put it somewhere yourself.
 
 [![CI](https://github.com/mahfuz4223/keyhaven/actions/workflows/ci.yml/badge.svg)](https://github.com/mahfuz4223/keyhaven/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mahfuz4223/keyhaven/actions/workflows/codeql.yml/badge.svg)](https://github.com/mahfuz4223/keyhaven/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.10.0-informational)
+[![Latest release](https://img.shields.io/github/v/release/mahfuz4223/keyhaven?label=release)](https://github.com/mahfuz4223/keyhaven/releases/latest)
+[![Stars](https://img.shields.io/github/stars/mahfuz4223/keyhaven?style=flat&logo=github)](https://github.com/mahfuz4223/keyhaven/stargazers)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-success)
 ![Languages](https://img.shields.io/badge/UI-English%20%7C%20বাংলা-orange)
 
-[Features](#features) · [Install](#install) · [Security model](#security-model) · [Development](#development) · [Contributing](#contributing) · [বাংলা গাইড](docs/README.bn.md)
+[Website](https://mahfuz4223.github.io/keyhaven/) · [Features](#features) · [Install](#install) · [Compare](#how-does-it-compare) · [Security model](#security-model) · [FAQ](#faq) · [Contributing](#contributing) · [বাংলা গাইড](docs/README.bn.md)
 
 <img src="store/images/en/1-vault.png" width="720" alt="Keyhaven vault page">
+
+**If Keyhaven is useful to you, please ⭐ star the repo — it is the main way other people find it.**
 
 </div>
 
@@ -128,6 +133,20 @@ On Firefox you may need to grant site access (`https://*/*`) from `about:addons`
 
 > **Requirements:** Chrome / Edge 120+, or a recent Firefox with Manifest V3 support.
 
+## How does it compare?
+
+| | **Keyhaven** | Bitwarden | 1Password | LastPass | KeePassXC |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Free, no paid tier needed | ✅ | Free tier | ❌ | Free tier | ✅ |
+| Open source | ✅ MIT | ✅ | ❌ | ❌ | ✅ |
+| Works without an account | ✅ | ❌ | ❌ | ❌ | ✅ |
+| No company server holds your vault | ✅ | Self-host option | ❌ | ❌ | ✅ |
+| Runs entirely in the browser extension | ✅ | ✅ | ✅ | ✅ | Needs desktop app |
+| Built-in 2FA codes (TOTP) | ✅ | Paid | ✅ | Separate app | ✅ |
+| Passkeys | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+<sub>Based on each product's public documentation at the time of writing. Spot something outdated? Open a pull request.</sub>
+
 ## Security model
 
 | | |
@@ -144,6 +163,38 @@ What data is stored and where is described in [PRIVACY.md](PRIVACY.md).
 
 **Found a vulnerability?** Please report it privately via
 [GitHub Security Advisories](https://github.com/mahfuz4223/keyhaven/security/advisories/new). Do not open a public issue.
+
+## FAQ
+
+<details><summary><b>If there is no server, how do I use my passwords on another computer?</b></summary>
+
+Turn on sync and point it at any folder your cloud drive already syncs (Google Drive, OneDrive, Dropbox), or
+connect Google Drive directly. Keyhaven writes an encrypted file there; the other computer reads it. The cloud
+provider only ever sees ciphertext.
+</details>
+
+<details><summary><b>What happens if I forget my master password?</b></summary>
+
+Use the 24‑word recovery key you wrote down during setup (it is also on the printable emergency kit). Without
+the master password *and* the recovery key, nobody — including the Keyhaven developers — can open the vault.
+</details>
+
+<details><summary><b>Can I move from Chrome, Bitwarden, LastPass or 1Password?</b></summary>
+
+Yes. Export a CSV from your current manager and import it in Keyhaven. 2FA accounts can be imported from Google
+Authenticator, Aegis, 2FAS, andOTP and Bitwarden.
+</details>
+
+<details><summary><b>Has it been audited?</b></summary>
+
+Not by a third party yet. The code is small, has no framework, ships one vendored dependency, and is covered
+by unit, coverage-gated and end‑to‑end tests plus CodeQL. Reviews are very welcome — see [SECURITY.md](SECURITY.md).
+</details>
+
+<details><summary><b>Is it really free?</b></summary>
+
+Yes, MIT-licensed, with no paid tier, ads or tracking.
+</details>
 
 ## Development
 
@@ -199,7 +250,20 @@ Contributions are welcome — bug reports, translations, tests and code. Please 
 [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) first.
 For larger changes, open an issue to discuss the idea before sending a pull request.
 
+Good first steps:
+
+- ⭐ **Star the repo** and share it with someone who still keeps passwords in a notebook.
+- 🌍 **Translate** — add a folder under [`_locales/`](_locales) (see `en/messages.json`).
+- 🐞 **Report bugs** with the [bug template](https://github.com/mahfuz4223/keyhaven/issues/new/choose).
+- 🔍 **Review the crypto** in [`lib/crypto.js`](lib/crypto.js) and tell us what you find.
+
 See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+## Star history
+
+<a href="https://star-history.com/#mahfuz4223/keyhaven&Date">
+  <img src="https://api.star-history.com/svg?repos=mahfuz4223/keyhaven&type=Date" width="600" alt="Star history chart">
+</a>
 
 ## Acknowledgements
 
