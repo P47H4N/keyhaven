@@ -27,7 +27,8 @@ jobs:
       - name: Release notes from CHANGELOG.md
         run: |
           v="${GITHUB_REF_NAME#v}"
-          awk -v v="$v" '$0 ~ "^## \[" v "\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > dist/NOTES.md
+          awk -v h="## [$v]" 'index($0, h) == 1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > dist/NOTES.md
+          test -s dist/NOTES.md || { echo "No CHANGELOG.md entry for $v"; exit 1; }
           printf '\n---\nVerify a download: `sha256sum -c SHA256SUMS.txt`. Rebuilding from this tag with `npm ci && npm run build` gives the same files.\n' >> dist/NOTES.md
       - name: Publish GitHub release
         env:
