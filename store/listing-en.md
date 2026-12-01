@@ -5,35 +5,50 @@
 **Short description (max 132 chars):**
 Encrypted, local password manager with passkeys and 2FA codes. No server, no tracking. Bangla & English.
 
-**Category:** Productivity (Chrome) / Privacy & Security (Firefox, Edge)
+**Category:** Productivity → Tools (Chrome) / Privacy & Security (Firefox) / Productivity (Edge)
+
+**Language:** English (Bangla listing: `listing-bn.md`)
+
+**Firefox summary (max 250 chars):**
+Encrypted, local password manager with passkeys, 2FA codes and safe autofill. Your vault stays on your computer, locked by one master password. No Keyhaven server, no tracking. Open source. Bangla & English.
+
+**Edge search terms (up to 7):** password manager, authenticator, 2FA, passkey, autofill, password generator, encrypted vault
 
 **Description:**
 
 Keyhaven keeps your passwords, passkeys and 2-step codes in an encrypted vault on your own
-computer, locked by one master password. There is no Keyhaven server and no tracking.
+computer, locked by one master password. There is no Keyhaven server, no account to make and
+no tracking.
 
 WHY KEYHAVEN
 • Strong encryption: AES-256-GCM, master password stretched with Argon2id.
 • Safe autofill: only on the exact HTTPS site you saved, only when you click, and never into hidden
-  or covered fields (protects against clickjacking tricks).
+  or covered fields (protects against clickjacking tricks). Works in bank and payment frames too.
 • Look-alike site warning: alerts you on addresses like paypa1.com.
-• Built-in authenticator: TOTP, HOTP and Steam codes, QR scan, import from Google Authenticator,
-  Aegis, 2FAS and Bitwarden.
+• Built-in authenticator: TOTP, HOTP and Steam codes, QR scan, backup codes, import from Google
+  Authenticator, Aegis, 2FAS and Bitwarden.
 • Passkeys: create and use passkeys stored in your vault.
-• Security check: weak, reused, old and breached passwords (Have I Been Pwned, k-anonymity).
+• Password generator that follows each site's password rules, and "Update password?" when you change one.
+• More than logins: cards, identities, secure notes, SSH keys, API keys, Wi-Fi (with a join QR code),
+  software licences, crypto wallets and bank / mobile banking (bKash, Nagad, Rocket, Upay).
+• Encrypted attachments: keep small files (an ID scan, a recovery-codes PDF) with an item.
+• Protected fields: a wallet's seed phrase needs your master password again to see or copy.
+• Security check: weak, reused, old and breached passwords (Have I Been Pwned, k-anonymity), with
+  an optional weekly reminder.
 • Never lose your vault: 24-word recovery key, encrypted backups, 30-day trash, printable
   emergency kit, emergency access codes for trusted people.
 • Sync without our server: Google Drive hidden app folder or any cloud folder. The file is always encrypted.
 • Family vault and one-item sharing, also without a server.
 • Import from Chrome, Edge, Firefox, Bitwarden, LastPass and 1Password.
-• Bangla and English.
+• English and Bangla.
 
 PRIVACY
 Nothing is collected. The only network requests are the optional breach check (first 5 characters
 of a hash) and Google Drive sync if you turn it on. Open source, MIT licensed.
 
-Privacy policy: https://github.com/mahfuz4223/keyhaven/blob/main/PRIVACY.md
+Privacy policy: https://mahfuz4223.github.io/keyhaven/privacy.html
 Source code: https://github.com/mahfuz4223/keyhaven
+Support: https://github.com/mahfuz4223/keyhaven/issues
 
 ## Images to upload
 

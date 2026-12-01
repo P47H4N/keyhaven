@@ -27,10 +27,10 @@ encrypted local vault and fills them into websites.
 ## Data usage disclosures (Chrome Web Store)
 
 - **Collected by the developer:** nothing. The form asks what the extension *handles*: tick
-  "Authentication information" and "Personally identifiable information" (names/addresses in the
-  identity form) and state that they are stored encrypted on the device and never sent to the developer.
+  "Authentication information", "Personally identifiable information" (names/addresses in the
+  identity form) and "Financial and payment information" (saved cards and bank details) and state that they are stored encrypted on the device and never sent to the developer.
 - Certify: not sold to third parties; not used for unrelated purposes; not used for creditworthiness.
-- Privacy policy URL: `https://github.com/mahfuz4223/keyhaven/blob/main/PRIVACY.md`
+- Privacy policy URL: `https://mahfuz4223.github.io/keyhaven/privacy.html`
 
 ## Remote code
 

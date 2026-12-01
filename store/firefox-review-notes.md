@@ -1,6 +1,6 @@
 # Notes for Firefox (AMO) reviewers
 
-- **Build:** `npm ci && npm run build:firefox` gives `dist/keyhaven-firefox.zip`. Node 20+. The
+- **Build:** `npm ci && npm run build:firefox` gives `dist/keyhaven-firefox.zip`. Node 22+. The
   build only copies files and rewrites `manifest.json` (background page instead of service worker,
   no `offscreen`, gecko id). No bundler, transpiler or minifier is used on our own code.
 - **Third-party minified file:** `lib/vendor/hash-wasm-argon2.umd.min.js` is the unmodified

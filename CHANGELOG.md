@@ -6,7 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-01
+
 ### Changed
+- The extension is now called "Keyhaven: Password Manager & Authenticator" in the browser and the stores, with a matching short description.
+- Google Drive sync is set up out of the box (Keyhaven's own Google OAuth client ID is now built in), so "Connect Google Drive" no longer says "not set up".
 - "What's new" lists every release since the version you updated from (each with its date), with older releases folded underneath. Opened by hand it shows the installed release. Notes for 0.10 (the Keyhaven rename) added.
 - English is now the default language for new installs (pages, popup, right-click menu, in-page prompts, notifications and the store listing). Bengali is one click away in the language picker, and anyone who already picked a language keeps it. English is listed first in the pickers.
 
@@ -103,5 +107,6 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 ### Added
 - First version: master password, 24-word recovery key, lock / auto-lock, Chrome password saving off, Chrome CSV import, strict HTTPS-only autofill, save prompt, password generator.
 
-[Unreleased]: https://github.com/mahfuz4223/keyhaven/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/mahfuz4223/keyhaven/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/mahfuz4223/keyhaven/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/mahfuz4223/keyhaven/releases/tag/v0.10.0

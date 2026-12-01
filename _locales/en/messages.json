@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Keyhaven — Password Lock"
+    "message": "Keyhaven: Password Manager & Authenticator"
   },
   "extDescription": {
-    "message": "Turns off Chrome's password saving and gives you a local, encrypted vault locked by a master password."
+    "message": "Encrypted, local password manager with passkeys and 2FA codes. No server, no tracking. Bangla & English."
   },
   "cmdOpen": {
     "message": "Open Keyhaven"

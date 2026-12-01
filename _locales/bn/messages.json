@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Keyhaven — পাসওয়ার্ড তালা"
+    "message": "Keyhaven: পাসওয়ার্ড ম্যানেজার ও Authenticator"
   },
   "extDescription": {
-    "message": "Chrome-এর পাসওয়ার্ড সেভিং বন্ধ করে master password দিয়ে লক করা, পুরোপুরি local ও encrypted একটা vault।"
+    "message": "আপনার কম্পিউটারেই encrypted পাসওয়ার্ড, passkey ও 2FA কোড। কোনো সার্ভার নেই, কোনো ট্র্যাকিং নেই। বাংলা ও English।"
   },
   "cmdOpen": {
     "message": "Keyhaven খুলুন"
