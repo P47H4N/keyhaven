@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyhaven Privacy Policy</title>
+<meta name="description" content="Keyhaven has no server and no analytics. What the extension stores, where, and the only network requests it makes.">
+<style>
+  :root { color-scheme: light dark; --fg:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#fff; --code:#f2f4f7; --link:#0b5fff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9aa4af; --line:#30363d; --bg:#0d1117; --code:#161b22; --link:#6ea8ff; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  h2 { font-size:1.3rem; margin:36px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  .updated { color:var(--muted); margin:0 0 24px; }
+  a { color:var(--link); }
+  code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.92em; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--code); }
+  .short { padding:12px 16px; border-left:4px solid var(--link); background:var(--code); border-radius:4px; }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Keyhaven Privacy Policy</h1>
+<p class="updated">Last updated: 29 November 2026. Applies to Keyhaven 0.8 and later for Chrome, Edge and Firefox.</p>
+
+<p class="short"><strong>Short version:</strong> Keyhaven has no server and no analytics. Your vault is encrypted on your
+computer with a key made from your master password, and nobody else — including the people who
+make Keyhaven — can read it. The only network requests are the optional ones listed below.</p>
+
+<h2>What Keyhaven stores, and where</h2>
+<table>
+<thead><tr><th>Data</th><th>Where</th><th>Encrypted?</th></tr></thead>
+<tbody>
+<tr><td>Logins, passwords, passkeys, 2FA secrets and backup codes, notes, cards, addresses, SSH and API keys, Wi-Fi, licences, wallets, bank details, attached files, custom fields, trash</td><td><code>chrome.storage.local</code> on your computer</td><td>Yes — AES-256-GCM with a random data key; the data key is wrapped with your master password (Argon2id) and your recovery key</td></tr>
+<tr><td>The unlocked data key</td><td>Browser memory and <code>chrome.storage.session</code> (RAM only, cleared when the browser closes)</td><td>—</td></tr>
+<tr><td>Settings (language, auto-lock time, etc.)</td><td><code>chrome.storage.local</code></td><td>No — they contain no secrets</td></tr>
+<tr><td>Breach-check results</td><td><code>chrome.storage.local</code></td><td>Yes</td></tr>
+<tr><td>Counts for the weekly reminder (how many passwords are leaked / weak / reused / old, and when the last reminder was shown)</td><td><code>chrome.storage.local</code></td><td>No — only numbers, never a password, site or username. Kept only so the optional reminder can work while the vault is locked</td></tr>
+<tr><td>Local error log (see below)</td><td><code>chrome.storage.local</code></td><td>No — it never contains passwords, usernames or URLs</td></tr>
+<tr><td>Backup / sync / share / family files you choose to make</td><td>Wherever you save them (Downloads, a cloud folder, Google Drive)</td><td>Yes, always</td></tr>
+</tbody>
+</table>
+<p>Keyhaven does <strong>not</strong> collect, sell, rent, or transfer any of this data to its developers or to
+third parties. There are no ads, no trackers, no usage statistics and no crash reporting.</p>
+
+<h2>Network requests</h2>
+<p>Keyhaven only talks to these services, and only for the reason given:</p>
+<table>
+<thead><tr><th>Service</th><th>When</th><th>What is sent</th></tr></thead>
+<tbody>
+<tr><td>Have I Been Pwned — <code>api.pwnedpasswords.com</code></td><td>Breach check of your saved passwords (automatic after unlock; can be turned off in Settings)</td><td>Only the <strong>first 5 characters of the SHA-1 hash</strong> of each password (k-anonymity). Never the password, the full hash, the username or the site.</td></tr>
+<tr><td>Have I Been Pwned — <code>haveibeenpwned.com/api/v3/breaches</code></td><td>Breached-site list, at most once a day</td><td>Nothing about you; the whole public list is downloaded.</td></tr>
+<tr><td>Google — <code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code></td><td>Only if you turn on Google Drive sync</td><td>Your already-encrypted vault file, stored in Drive's hidden app folder (<code>drive.appdata</code> scope — Keyhaven cannot see your other Drive files). Google sees an encrypted blob, never your data.</td></tr>
+</tbody>
+</table>
+<p>Websites you visit receive what you ask Keyhaven to fill (for example your username and
+password on a login page whose address exactly matches the saved login), and the public key of a
+passkey you create for that site.</p>
+
+<h2>Permissions</h2>
+<p>Each permission and why it is needed is listed in
+<a href="https://github.com/mahfuz4223/keyhaven/blob/main/store/permissions.md"><code>store/permissions.md</code></a>.</p>
+
+<h2>Local error log</h2>
+<p>When something fails, Keyhaven keeps the last 100 error messages (error code, the extension
+page or module, time, browser version) in <code>chrome.storage.local</code>. It never leaves your computer.
+You can view, copy or clear it from <strong>Settings → Help → Error log</strong>, and paste it into a bug report
+if you choose to.</p>
+
+<h2>Your control</h2>
+<ul>
+<li><strong>Export / delete:</strong> you can export an encrypted backup at any time, and uninstalling the
+extension deletes everything it stored in the browser. Files you saved elsewhere are yours to delete.</li>
+<li><strong>Lost master password:</strong> we cannot recover it. Use your recovery key or emergency codes.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Keyhaven is not directed at children under 13 and does not knowingly collect any data from anyone.</p>
+
+<h2>Changes</h2>
+<p>Changes to this policy are recorded in the history of
+<a href="https://github.com/mahfuz4223/keyhaven/blob/main/PRIVACY.md"><code>PRIVACY.md</code></a> and in
+<a href="https://github.com/mahfuz4223/keyhaven/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
+
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/mahfuz4223/keyhaven/issues">github.com/mahfuz4223/keyhaven/issues</a>, or for security problems
+follow <a href="https://github.com/mahfuz4223/keyhaven/blob/main/SECURITY.md"><code>SECURITY.md</code></a>.</p>
+
+<footer>Keyhaven is open source (MIT): <a href="https://github.com/mahfuz4223/keyhaven">github.com/mahfuz4223/keyhaven</a></footer>
+</main>
+</body>
+</html>
