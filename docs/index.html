@@ -3,15 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keyhaven</title>
+<meta name="google-site-verification" content="R_DuagRABR3JvzA-LWp2Yp9p_YUNlZx4eybaRql_njM" />
+<title>Keyhaven — Password Manager &amp; 2FA Authenticator</title>
+<meta name="description" content="Keyhaven is a free, open-source, local-first password manager and 2FA authenticator for Chrome, Edge and Firefox. Your vault is encrypted on your computer with your master password.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root { color-scheme: light dark; --fg:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#fff; --card:#f6f8fa; --link:#0b5fff; --brand:#1f5c4a; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9aa4af; --line:#30363d; --bg:#0d1117; --card:#161b22; --link:#6ea8ff; --brand:#3fa384; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 20px 64px; }
+  header { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  header img { width:72px; height:72px; border-radius:16px; }
+  h1 { font-size:2.2rem; margin:0; }
+  .tagline { font-size:1.2rem; color:var(--muted); margin:4px 0 0; }
+  h2 { font-size:1.35rem; margin:40px 0 10px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  a { color:var(--link); }
+  code { background:var(--card); padding:1px 5px; border-radius:4px; font-size:.92em; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 8px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid var(--line); color:var(--fg); }
+  .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+</style>
 </head>
-<body style="font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px">
-<h1>Keyhaven</h1>
-<p>Encrypted, local password manager with passkeys and 2FA codes.</p>
-<ul>
-<li><a href="privacy.html">Privacy policy</a></li>
-<li><a href="https://github.com/mahfuz4223/keyhaven">Source code</a></li>
-<li><a href="https://github.com/mahfuz4223/keyhaven/issues">Support</a></li>
-</ul>
+<body>
+<main>
+<header>
+  <img src="icon128.png" alt="Keyhaven logo">
+  <div>
+    <h1>Keyhaven</h1>
+    <p class="tagline">Password Manager &amp; 2FA Authenticator for Chrome, Edge and Firefox</p>
+  </div>
+</header>
+
+<p><strong>Keyhaven</strong> is a free, open-source browser extension that stores your passwords, passkeys,
+two-factor (2FA) codes, cards and private notes in an encrypted vault on your own computer. The vault is
+locked with a master password that only you know. There is no Keyhaven account to create, no Keyhaven
+server and no analytics. This page and everything linked from it can be read without signing in.</p>
+
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mahfuz4223/keyhaven#install">Install Keyhaven</a>
+  <a class="btn" href="https://github.com/mahfuz4223/keyhaven">Source code on GitHub</a>
+  <a class="btn" href="privacy.html">Privacy policy</a>
+</div>
+
+<h2>What Keyhaven does</h2>
+<div class="grid">
+  <div class="card"><h3>Password vault</h3><p>Logins, passkeys, cards, addresses, IDs, SSH and API keys, Wi-Fi and secure notes in one encrypted vault.</p></div>
+  <div class="card"><h3>Safe autofill</h3><p>Fills only on the exact website, over HTTPS, when you click. Warns about lookalike (phishing) domains.</p></div>
+  <div class="card"><h3>2FA authenticator</h3><p>Generates the 6-digit codes for your two-factor logins, right next to the password.</p></div>
+  <div class="card"><h3>Security check</h3><p>Finds weak, reused and leaked passwords so you know what to change first.</p></div>
+  <div class="card"><h3>Backup &amp; sync</h3><p>Encrypted backups, and optional sync between your computers through a folder or Google Drive.</p></div>
+  <div class="card"><h3>Family sharing</h3><p>Share chosen items with family members, end-to-end encrypted.</p></div>
+</div>
+
+<h2>How your data is protected</h2>
+<p>Everything is encrypted on your device with AES-256-GCM. The key comes from your master password
+through Argon2id, so nobody without that password can open the vault — including the people who make
+Keyhaven. Your data stays in the browser's own storage unless you choose to back it up or sync it.</p>
+
+<h2>Why Keyhaven asks for Google Drive access</h2>
+<p>Google Drive sync is optional. If you turn it on, Keyhaven asks for the <code>drive.appdata</code>
+permission only. That lets it keep <strong>one encrypted sync file</strong> (plus encrypted daily backups)
+in a hidden app folder in your Drive, so your other computers can pick up the same vault. Keyhaven cannot
+see, read or change any of your other Drive files, and the file it stores cannot be opened without your
+master password. You can disconnect at any time from Keyhaven's Sync page or from your Google Account
+settings. Full details are in the <a href="privacy.html">privacy policy</a>.</p>
+
+<footer>
+  Keyhaven is open source under the MIT license ·
+  <a href="https://github.com/mahfuz4223/keyhaven">GitHub</a> ·
+  <a href="privacy.html">Privacy policy</a> ·
+  <a href="https://github.com/mahfuz4223/keyhaven/issues">Support</a>
+</footer>
+</main>
 </body>
 </html>
