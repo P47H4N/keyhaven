@@ -1,6 +1,6 @@
 # Store listing (English)
 
-**Name:** Keyhaven: Password Manager & Authenticator
+**Name:** Keyhaven: Password Manager & 2FA Authenticator
 
 **Short description (max 132 chars):**
 Encrypted, local password manager with passkeys and 2FA codes. No server, no tracking. Bangla & English.

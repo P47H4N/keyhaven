@@ -27,7 +27,7 @@ Developer Dashboard → **New item** (or the existing item → **Package** → *
 
 | Field | Value |
 |---|---|
-| Name / summary | Taken from the package (`Keyhaven: Password Manager & Authenticator` and the short description). |
+| Name / summary | Taken from the package (`Keyhaven: Password Manager & 2FA Authenticator` and the short description). |
 | Description | "Description" from `listing-en.md`. Add Bangla with **Add language → বাংলা** and paste from `listing-bn.md`. |
 | Category | Productivity → Tools |
 | Language | English (+ Bengali) |
@@ -105,7 +105,7 @@ addons.mozilla.org → Developer Hub → **Submit a New Add-on** → On this sit
 | Field | Value |
 |---|---|
 | Source code | **Yes**: upload a zip of the git repo (`git archive -o keyhaven-src.zip HEAD`). Needed because of the minified hash-wasm file. |
-| Name | Keyhaven: Password Manager & Authenticator |
+| Name | Keyhaven: Password Manager & 2FA Authenticator |
 | Add-on URL | `keyhaven` |
 | Summary | "Firefox summary" from `listing-en.md` |
 | Description | "Description" from `listing-en.md` |

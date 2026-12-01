@@ -26,7 +26,7 @@
     '2FA কোড': '2FA code',
     'আপডেট হয়েছে ✓': 'Updated ✓',
     'সেভ হয়েছে ✓': 'Saved ✓',
-    'এই অ্যাকাউন্টের': 'this account’s',
+    'এই অ্যাকাউন্টের': 'this account',
     'দরকার নেই': 'No thanks',
     'ঠিক আছে': 'OK',
     'আপডেট করুন': 'Update',
@@ -593,7 +593,7 @@
     let actions;
     if (info.locked) {
       msg = en
-        ? `To save ${who} password in Keyhaven, click the Keyhaven icon in the toolbar and unlock — the save button is there.`
+        ? `To save the password for ${who} in Keyhaven, click the Keyhaven icon in the toolbar and unlock — the save button is there.`
         : `${who} পাসওয়ার্ড Keyhaven-এ সেভ করতে চাইলে toolbar-এ Keyhaven আইকন চেপে unlock করুন — সেখানেই সেভ করার বাটন পাবেন।`;
       actions = [el('button', { class: 'btn', onclick: () => { send('cs:dismiss'); closeSaveBar(); } }, T('দরকার নেই')),
         el('button', { class: 'btn primary', onclick: closeSaveBar }, T('ঠিক আছে'))];

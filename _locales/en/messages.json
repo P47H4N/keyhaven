@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Keyhaven: Password Manager & Authenticator"
+    "message": "Keyhaven: Password Manager & 2FA Authenticator"
   },
   "extDescription": {
     "message": "Encrypted, local password manager with passkeys and 2FA codes. No server, no tracking. Bangla & English."

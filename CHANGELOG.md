@@ -6,6 +6,14 @@ and versions follow [Semantic Versioning](https://semver.org/). The version in `
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-01
+
+### Changed
+- Clearer name: "Keyhaven: Password Manager & 2FA Authenticator" (Bangla: "Keyhaven: পাসওয়ার্ড ম্যানেজার ও 2FA অথেনটিকেটর"), in the browser and the store listings.
+
+### Fixed
+- English save prompt read "Save the password for this account’s on …" when the login had no username; it now reads naturally.
+
 ## [0.10.1] - 2026-12-01
 
 ### Changed

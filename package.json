@@ -1,6 +1,6 @@
 {
   "name": "keyhaven",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "private": true,
   "description": "Keyhaven - Chrome extension: local, encrypted password vault locked by a master password.",
   "type": "module",
