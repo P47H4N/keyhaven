@@ -9,6 +9,10 @@
 **Free, open-source password manager + 2FA authenticator + passkeys for Chrome, Edge and Firefox.**
 No account. No server. No analytics. Your vault never leaves your computer unless you put it somewhere yourself.
 
+**[➕ Add to Chrome — it's free](https://chromewebstore.google.com/detail/keyhaven-password-manager/gbmahpdkmanilkmhblnfkemcdjdoodhf)** · Works in Edge too · [Product page](https://ztooly.com/keyhaven/)
+
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gbmahpdkmanilkmhblnfkemcdjdoodhf?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/keyhaven-password-manager/gbmahpdkmanilkmhblnfkemcdjdoodhf)
+[![Chrome Web Store users](https://img.shields.io/chrome-web-store/users/gbmahpdkmanilkmhblnfkemcdjdoodhf?label=users)](https://chromewebstore.google.com/detail/keyhaven-password-manager/gbmahpdkmanilkmhblnfkemcdjdoodhf)
 [![CI](https://github.com/mahfuz4223/keyhaven/actions/workflows/ci.yml/badge.svg)](https://github.com/mahfuz4223/keyhaven/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mahfuz4223/keyhaven/actions/workflows/codeql.yml/badge.svg)](https://github.com/mahfuz4223/keyhaven/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -17,7 +21,7 @@ No account. No server. No analytics. Your vault never leaves your computer unles
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-success)
 ![Languages](https://img.shields.io/badge/UI-English%20%7C%20বাংলা-orange)
 
-[Website](https://mahfuz4223.github.io/keyhaven/) · [Features](#features) · [Install](#install) · [Compare](#how-does-it-compare) · [Security model](#security-model) · [FAQ](#faq) · [Contributing](#contributing) · [বাংলা গাইড](docs/README.bn.md)
+[Install from Chrome Web Store](https://chromewebstore.google.com/detail/keyhaven-password-manager/gbmahpdkmanilkmhblnfkemcdjdoodhf) · [Website](https://mahfuz4223.github.io/keyhaven/) · [Features](#features) · [Install](#install) · [Compare](#how-does-it-compare) · [Security model](#security-model) · [FAQ](#faq) · [Contributing](#contributing) · [বাংলা গাইড](docs/README.bn.md)
 
 <img src="store/images/en/1-vault.png" width="720" alt="Keyhaven vault page">
 
@@ -108,10 +112,26 @@ only place your data lives is the browser's own storage (plus any backup or sync
 
 ## Install
 
-Keyhaven is not yet published on the browser stores. Install it from source, or download the
-Chrome / Edge / Firefox zips from [GitHub Releases](https://github.com/mahfuz4223/keyhaven/releases) when available.
+### Chrome (recommended)
 
-### Chrome / Edge (from source)
+Install Keyhaven from the **[Chrome Web Store](https://chromewebstore.google.com/detail/keyhaven-password-manager/gbmahpdkmanilkmhblnfkemcdjdoodhf)**, then pin it to the toolbar. The setup page opens:
+choose a master password, write down your recovery key, and import your existing passwords.
+
+### Microsoft Edge
+
+Open the [Chrome Web Store listing](https://chromewebstore.google.com/detail/keyhaven-password-manager/gbmahpdkmanilkmhblnfkemcdjdoodhf) in Edge, click **Allow extensions from other stores** when Edge asks,
+then **Add to Chrome**.
+
+### Firefox
+
+Not on Firefox Add-ons yet. Build it from source (see below).
+
+### From source
+
+Prefer to build it yourself? Builds are reproducible, so you can compare your zip with the
+`SHA256SUMS.txt` of each [release](https://github.com/mahfuz4223/keyhaven/releases).
+
+#### Chrome / Edge (unpacked)
 
 1. Clone the repository:
    ```bash
@@ -121,7 +141,7 @@ Chrome / Edge / Firefox zips from [GitHub Releases](https://github.com/mahfuz422
 3. Click **Load unpacked** and select the repository folder (the one containing `manifest.json`).
 4. The setup page opens: choose a master password, write down your recovery key, and import your existing passwords.
 
-### Firefox
+#### Firefox (temporary add-on)
 
 ```bash
 npm ci
